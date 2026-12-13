@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #1a1919;
+  --bg-surface: #222020;
+  --bg-elevated: #292727;
+  --accent: #9810e6;
+  --accent-hover: #a82df0;
+  --text-secondary: #817d7d;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --bottom-nav-height: 76px;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: #ffffff;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  input, select, textarea {
+    color-scheme: dark;
+  }
+
+  /* Tabular numerals for aligned financial numbers */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(152, 16, 230, 0.5);
+}
+
+/* Hide scrollbars on horizontal pill carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area utilities */
+.pt-safe {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pb-safe-nav {
+  padding-bottom: calc(var(--bottom-nav-height) + max(0.75rem, env(safe-area-inset-bottom)) + 1rem);
+}
+
+.safe-top-bar {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom-nav {
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+}
+
+/* Reusable FinTech surfaces */
+@layer components {
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+  }
+
+  .surface-elevated {
+    background-color: var(--bg-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[14px] bg-[#9810e6] px-4 py-3 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#a82df0] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow: 0 6px 20px rgba(152, 16, 230, 0.25);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[14px] border border-white/10 bg-[#292727] px-4 py-3 text-sm font-medium text-white transition-all duration-150 hover:bg-[#312e2e] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-[14px] border border-red-500/25 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-400 transition-all duration-150 hover:bg-red-500/20 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full rounded-[14px] border border-white/10 bg-[#1a1919] px-4 py-3 text-sm text-white placeholder-[#817d7d] outline-none transition-colors focus:border-[#9810e6] focus:ring-1 focus:ring-[#9810e6]/40;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-xs font-medium text-[#a8a3a3];
+  }
+}
