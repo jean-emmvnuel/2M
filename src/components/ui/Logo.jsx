@@ -10,13 +10,13 @@ export function Logo({ size = 'md', showSubtitle = false }) {
   return (
     <div className="inline-flex items-center gap-3">
       <div
-        className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-black/10 bg-gradient-to-b from-[#1c1c1e] to-[#0a0a0c] shadow-sm dark:border-white/15 ${sizes[size] || sizes.md}`}
+        className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-slate-900/10 bg-gradient-to-b from-[#1E293B] to-[#0F172A] shadow-sm dark:border-white/15 ${sizes[size] || sizes.md}`}
       >
         <svg viewBox="0 0 64 64" fill="none" className="h-full w-full p-1.5" aria-hidden="true">
           <defs>
-            <linearGradient id="logoSilver" x1="32" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#e5e5ea" />
-              <stop offset="100%" stopColor="#8e8e93" />
+            <linearGradient id="logoCobalt" x1="32" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#60A5FA" />
+              <stop offset="100%" stopColor="#2563EB" />
             </linearGradient>
           </defs>
           <path
@@ -28,7 +28,7 @@ export function Logo({ size = 'md', showSubtitle = false }) {
           />
           <path
             d="M34.5 46V19.5L43.5 32.5L52.5 19.5V46"
-            stroke="url(#logoSilver)"
+            stroke="url(#logoCobalt)"
             strokeWidth="5.4"
             strokeLinecap="round"
             strokeLinejoin="round"

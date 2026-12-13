@@ -21,7 +21,7 @@ function NavItem({ item }) {
       className={({ isActive }) =>
         `pressable flex flex-col items-center justify-center gap-1 py-1.5 transition-colors ${
           isActive
-            ? 'text-[var(--text-primary)]'
+            ? 'text-[var(--brand-blue)]'
             : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
         }`
       }
@@ -31,7 +31,7 @@ function NavItem({ item }) {
           <Icon className="h-[22px] w-[22px]" strokeWidth={isActive ? 2.4 : 1.75} />
           <span
             className={`text-[10px] font-semibold tracking-[0.01em] ${
-              isActive ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'
+              isActive ? 'text-[var(--brand-blue)]' : 'text-[var(--text-secondary)]'
             }`}
           >
             {item.label}
@@ -67,7 +67,7 @@ export function BottomNav() {
           <button
             type="button"
             onClick={() => openQuickTx({ defaultType: 'expense' })}
-            className="pressable -mt-5 flex h-14 w-14 items-center justify-center rounded-full border border-black/10 bg-[var(--accent)] text-[var(--accent-fg)] shadow-lg dark:border-white/20"
+            className="pressable -mt-5 flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[var(--accent)] text-white shadow-[0_8px_24px_rgba(37,99,235,0.4)]"
             aria-label="Ajouter une opération"
           >
             <Plus className="h-7 w-7" strokeWidth={2.4} />

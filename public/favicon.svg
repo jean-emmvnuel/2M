@@ -1,21 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
     <linearGradient id="bgGrad" x1="256" y1="0" x2="256" y2="512" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1c1c1e"/>
-      <stop offset="100%" stop-color="#0a0a0c"/>
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
     </linearGradient>
-    <linearGradient id="silverMark" x1="264" y1="168" x2="400" y2="344" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#e5e5ea"/>
-      <stop offset="100%" stop-color="#8e8e93"/>
+    <radialGradient id="blueAura" cx="72%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cobaltMark" x1="264" y1="168" x2="400" y2="344" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
     </linearGradient>
     <linearGradient id="rimLight" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.04"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
     </linearGradient>
   </defs>
 
   <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#blueAura)"/>
   <rect x="18" y="18" width="476" height="476" rx="110" stroke="url(#rimLight)" stroke-width="4"/>
 
   <path
@@ -28,7 +33,7 @@
 
   <path
     d="M266 344V176L330 264L394 176V344"
-    stroke="url(#silverMark)"
+    stroke="url(#cobaltMark)"
     stroke-width="34"
     stroke-linecap="round"
     stroke-linejoin="round"

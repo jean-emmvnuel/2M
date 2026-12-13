@@ -19,20 +19,20 @@ export function SplashScreen() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[var(--bg-primary)] px-6 select-none"
+          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[var(--bg-primary)] px-6 pt-safe pb-safe select-none"
           aria-hidden="true"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.76, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ type: 'spring', damping: 28, stiffness: 360 }}
-            className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-[26px] border border-black/10 bg-gradient-to-b from-[#1c1c1e] to-[#0a0a0c] shadow-[0_18px_45px_rgba(0,0,0,0.22)] dark:border-white/15"
+            className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-[26px] border border-slate-900/10 bg-gradient-to-b from-[#1E293B] to-[#0F172A] shadow-[0_18px_45px_rgba(37,99,235,0.22)] dark:border-white/15"
           >
             <svg viewBox="0 0 64 64" fill="none" className="h-full w-full p-2.5">
               <defs>
-                <linearGradient id="splashSilver" x1="32" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#e5e5ea" />
-                  <stop offset="100%" stopColor="#8e8e93" />
+                <linearGradient id="splashCobalt" x1="32" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#60A5FA" />
+                  <stop offset="100%" stopColor="#2563EB" />
                 </linearGradient>
               </defs>
               <motion.path
@@ -47,7 +47,7 @@ export function SplashScreen() {
               />
               <motion.path
                 d="M34.5 46V19.5L43.5 32.5L52.5 19.5V46"
-                stroke="url(#splashSilver)"
+                stroke="url(#splashCobalt)"
                 strokeWidth="5.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -65,7 +65,7 @@ export function SplashScreen() {
             className="relative mt-5 text-center"
           >
             <div className="text-2xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">
-              2M
+              2<span className="text-[var(--brand-blue)]">M</span>
             </div>
             <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--text-secondary)]">
               Money Management

@@ -1,6 +1,6 @@
 # 2M — Gestion Financière Personnelle (Money Management)
 
-**2M (Money Management)** est une application web progressive (PWA) moderne et mobile-first dédiée à la gestion des finances personnelles. Conçue avec React, Tailwind CSS, Recharts, Framer Motion, React Hook Form et Zod, elle propose une interface sobre de niveau GAFAM avec **mode Clair (fond blanc `#ffffff`)** par défaut et **mode Sombre (fond noir `#000000`)** activable en un clic.
+**2M (Money Management)** est une application web progressive (PWA) moderne et mobile-first dédiée à la gestion des finances personnelles. Conçue avec React, Tailwind CSS, Recharts, Framer Motion, React Hook Form et Zod, elle applique la règle **60-30-10 FinTech** avec la typographie **Plus Jakarta Sans** : un **mode Clair** nuancé (`#F6F7F9` / `#FFFFFF` / `#0F172A`) et un **mode Sombre** ardoise profond (`#0B0D12` / `#13161D`), rehaussés d’un bleu cobalt institutionnel (`#2563EB` / `#3B82F6`).
 
 ---
 

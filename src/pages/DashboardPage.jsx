@@ -133,62 +133,68 @@ export function DashboardPage() {
         </button>
       </div>
 
-      {/* Hero Balance + Monthly Income/Expense (GAFAM Monochrome Bento) */}
+      {/* Hero Balance + Monthly Income/Expense (GAFAM Institutional Slate/Cobalt Card) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="surface-card relative overflow-hidden p-5 sm:p-6 lg:col-span-7">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium tracking-[0.01em] text-[var(--text-secondary)]">
+        <div className="relative overflow-hidden rounded-[24px] border border-slate-800/80 bg-gradient-to-br from-[#0F172A] via-[#162033] to-[#0B1120] p-5 text-white shadow-[0_14px_38px_rgba(15,23,42,0.22)] sm:p-6 lg:col-span-7">
+          <div
+            className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 rounded-full opacity-35 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #2563EB 0%, transparent 70%)' }}
+            aria-hidden="true"
+          />
+
+          <div className="relative flex items-center justify-between">
+            <span className="text-xs font-medium tracking-[0.01em] text-slate-300">
               Solde total disponible
             </span>
             <button
               type="button"
               onClick={toggleHideBalance}
-              className="pressable flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+              className="pressable flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-white hover:bg-white/15"
             >
               {hideBalance ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               {hideBalance ? 'Afficher' : 'Masquer'}
             </button>
           </div>
 
-          <div className="text-balance-hero mt-2.5 text-3xl font-extrabold text-[var(--text-primary)] tabular-nums sm:text-4xl">
+          <div className="text-balance-hero relative mt-2.5 text-3xl font-extrabold text-white tabular-nums sm:text-4xl">
             {fmt(totalBalance)}
           </div>
 
-          <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
+          <p className="relative mt-1.5 text-xs text-slate-300/80">
             Réparti sur{' '}
-            <span className="font-semibold text-[var(--text-primary)]">{accounts.length} comptes</span>{' '}
+            <span className="font-semibold text-white">{accounts.length} comptes</span>{' '}
             et portefeuilles actifs
           </p>
 
-          <div className="mt-6 grid grid-cols-4 gap-2">
+          <div className="relative mt-6 grid grid-cols-4 gap-2">
             <button
               type="button"
               onClick={() => openQuickTx({ defaultType: 'expense' })}
-              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-2.5 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.08] px-2 py-2.5 text-[11px] font-medium text-white hover:bg-white/[0.14]"
             >
-              <ArrowUpRight className="h-4 w-4 text-red-500" />
+              <ArrowUpRight className="h-4 w-4 text-rose-400" />
               Dépense
             </button>
             <button
               type="button"
               onClick={() => openQuickTx({ defaultType: 'income' })}
-              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-2.5 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.08] px-2 py-2.5 text-[11px] font-medium text-white hover:bg-white/[0.14]"
             >
-              <ArrowDownLeft className="h-4 w-4 text-emerald-500" />
+              <ArrowDownLeft className="h-4 w-4 text-emerald-400" />
               Revenu
             </button>
             <Link
               to="/accounts"
-              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-2.5 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.08] px-2 py-2.5 text-[11px] font-medium text-white hover:bg-white/[0.14]"
             >
-              <ArrowLeftRight className="h-4 w-4 text-[var(--brand-blue)]" />
+              <ArrowLeftRight className="h-4 w-4 text-sky-400" />
               Transfert
             </Link>
             <Link
               to="/allocation"
-              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-2.5 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.08] px-2 py-2.5 text-[11px] font-medium text-white hover:bg-white/[0.14]"
             >
-              <Split className="h-4 w-4 text-[var(--brand-blue)]" />
+              <Split className="h-4 w-4 text-sky-400" />
               Répartir
             </Link>
           </div>
