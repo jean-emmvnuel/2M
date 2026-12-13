@@ -48,7 +48,10 @@ export function BottomNav() {
   return (
     <div
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 lg:hidden"
-      style={{ paddingBottom: 'max(0.65rem, env(safe-area-inset-bottom))' }}
+      style={{
+        paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
+        background: 'linear-gradient(to top, var(--bg-primary) 28%, transparent 100%)',
+      }}
     >
       <nav
         aria-label="Navigation mobile"

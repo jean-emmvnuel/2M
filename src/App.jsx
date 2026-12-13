@@ -14,9 +14,13 @@ function ThemeSync() {
   useEffect(() => {
     const isDark = theme === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const metaTheme = document.querySelector('meta[name="theme-color"]:not([media])');
     if (metaTheme) {
       metaTheme.setAttribute('content', isDark ? '#000000' : '#ffffff');
+    }
+    const metaStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (metaStatus) {
+      metaStatus.setAttribute('content', isDark ? 'black-translucent' : 'default');
     }
   }, [theme]);
 
