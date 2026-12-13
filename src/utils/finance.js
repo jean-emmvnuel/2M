@@ -108,7 +108,7 @@ export function calculateIncomeAllocation(totalIncome, rules = []) {
       value: rule.value,
       targetType: rule.targetType || 'envelope',
       targetId: rule.targetId || null,
-      color: rule.color || '#9810e6',
+      color: rule.color || '#0D9488',
       amount: allocated,
     };
   });

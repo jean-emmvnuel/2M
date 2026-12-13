@@ -111,9 +111,9 @@ export function DashboardPage() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
+      transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
       className="space-y-5"
     >
       <div className="flex items-center justify-between gap-3">
@@ -134,17 +134,11 @@ export function DashboardPage() {
         </button>
       </div>
 
-      {/* Hero Balance + Monthly Income/Expense (GAFAM Institutional Slate/Cobalt Card) */}
+      {/* Hero Balance + Monthly Income/Expense (Apple Wallet-inspired Institutional Card) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="relative overflow-hidden rounded-[24px] border border-slate-800/80 bg-gradient-to-br from-[#0F172A] via-[#162033] to-[#0B1120] p-5 text-white shadow-[0_14px_38px_rgba(15,23,42,0.22)] sm:p-6 lg:col-span-7">
-          <div
-            className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 rounded-full opacity-35 blur-3xl"
-            style={{ background: 'radial-gradient(circle, #0D9488 0%, transparent 70%)' }}
-            aria-hidden="true"
-          />
-
-          <div className="relative flex items-center justify-between">
-            <span className="text-xs font-medium tracking-[0.01em] text-slate-300">
+        <div className="relative overflow-hidden rounded-[24px] border border-black/10 bg-[#1C1C1E] p-5 text-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:border-white/[0.12] dark:bg-[#161922] sm:p-6 lg:col-span-7">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium tracking-[0.01em] text-white/70">
               Solde total disponible
             </span>
             <button
@@ -157,17 +151,17 @@ export function DashboardPage() {
             </button>
           </div>
 
-          <div className="text-balance-hero relative mt-2.5 text-3xl font-extrabold text-white tabular-nums sm:text-4xl">
+          <div className="text-balance-hero mt-2.5 text-3xl font-extrabold text-white tabular-nums sm:text-4xl">
             {fmt(totalBalance)}
           </div>
 
-          <p className="relative mt-1.5 text-xs text-slate-300/80">
+          <p className="mt-1.5 text-xs text-white/65">
             Réparti sur{' '}
             <span className="font-semibold text-white">{accounts.length} comptes</span>{' '}
             et portefeuilles actifs
           </p>
 
-          <div className="relative mt-6 grid grid-cols-4 gap-2">
+          <div className="mt-6 grid grid-cols-4 gap-2">
             <button
               type="button"
               onClick={() => openQuickTx({ defaultType: 'expense' })}
@@ -188,14 +182,14 @@ export function DashboardPage() {
               to="/accounts"
               className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.08] px-2 py-2.5 text-[11px] font-medium text-white hover:bg-white/[0.14]"
             >
-              <ArrowLeftRight className="h-4 w-4 text-sky-400" />
+              <ArrowLeftRight className="h-4 w-4 text-teal-400" />
               Transfert
             </Link>
             <Link
               to="/allocation"
               className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.08] px-2 py-2.5 text-[11px] font-medium text-white hover:bg-white/[0.14]"
             >
-              <Split className="h-4 w-4 text-sky-400" />
+              <Split className="h-4 w-4 text-teal-400" />
               Répartir
             </Link>
           </div>

@@ -255,7 +255,7 @@ export function FinanceProvider({ children }) {
       currency: payload.currency || 'XOF',
       accountNumber: (payload.accountNumber || 'Custom wallet').trim(),
       allowOverdraft: Boolean(payload.allowOverdraft),
-      color: payload.color || '#9810e6',
+      color: payload.color || '#0D9488',
     };
     setState((prev) => ({ ...prev, accounts: [...prev.accounts, newAcc] }));
     return { ok: true, account: newAcc };
@@ -348,7 +348,7 @@ export function FinanceProvider({ children }) {
       currentAmount: 0,
       targetDate: payload.targetDate ? new Date(payload.targetDate).toISOString() : null,
       icon: payload.icon || 'ShieldCheck',
-      color: payload.color || '#9810e6',
+      color: payload.color || '#0D9488',
       archived: false,
       contributions: [],
     };

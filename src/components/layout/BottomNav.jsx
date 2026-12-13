@@ -72,10 +72,11 @@ export function BottomNav() {
           <button
             type="button"
             onClick={() => openQuickTx({ defaultType: 'expense' })}
-            className="pressable -mt-5 flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[var(--accent)] text-[var(--accent-fg)] shadow-[0_8px_24px_rgba(13,148,136,0.35)]"
+            className="pressable -mt-4 flex h-13 w-13 items-center justify-center rounded-full border border-white/15 bg-[var(--accent)] text-[var(--accent-fg)] shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
+            style={{ width: '52px', height: '52px' }}
             aria-label="Ajouter une opération"
           >
-            <Plus className="h-7 w-7" strokeWidth={2.4} />
+            <Plus className="h-6 w-6" strokeWidth={2.2} />
           </button>
         </div>
 

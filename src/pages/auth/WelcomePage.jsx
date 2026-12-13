@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, ShieldCheck, Sparkles, Wallet, PieChart } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Wallet, PieChart } from 'lucide-react';
 import { Logo } from '../../components/ui/Logo';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
@@ -42,7 +42,7 @@ export function WelcomePage() {
 
       <div className="surface-card p-6 sm:p-8">
         <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--brand-blue-soft)] px-3 py-1 text-xs font-medium text-[var(--brand-blue)]">
-          <Sparkles className="h-3.5 w-3.5" />
+          <ShieldCheck className="h-3.5 w-3.5" />
           FinTech Personnelle Nouvelle Génération
         </div>
 

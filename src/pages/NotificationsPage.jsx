@@ -7,7 +7,7 @@ import {
   HandCoins,
   PiggyBank,
   Repeat,
-  Sparkles,
+  Award,
   Trash2,
   AlertTriangle,
 } from 'lucide-react';
@@ -20,7 +20,7 @@ const TYPE_META = {
   subscription: { icon: Repeat, color: 'text-[var(--brand-blue)] bg-[var(--brand-blue-soft)]' },
   budget: { icon: AlertTriangle, color: 'text-amber-400 bg-amber-500/15' },
   debt: { icon: HandCoins, color: 'text-red-400 bg-red-500/15' },
-  milestone: { icon: Sparkles, color: 'text-emerald-400 bg-emerald-500/15' },
+  milestone: { icon: Award, color: 'text-emerald-400 bg-emerald-500/15' },
   savings: { icon: PiggyBank, color: 'text-cyan-400 bg-cyan-500/15' },
 };
 

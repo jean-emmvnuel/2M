@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowDownLeft, ArrowUpRight, Calendar, Sparkles } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, Calendar, History } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import {
   EXPENSE_DISCRETIONARY_CATEGORIES,
@@ -332,8 +332,8 @@ export function TransactionFormModal({ open, onClose, defaultType = 'expense', e
           {descFocused && matchingSuggestions.length > 0 && (
             <div className="mt-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-lg">
               <div className="mb-1.5 flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                <Sparkles className="h-3 w-3 text-[var(--brand-blue)]" />
-                Suggestions récentes
+                <History className="h-3 w-3 text-[var(--brand-blue)]" />
+                Saisies précédentes
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {matchingSuggestions.map((s) => (
