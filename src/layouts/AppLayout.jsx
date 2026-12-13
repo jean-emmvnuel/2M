@@ -11,7 +11,7 @@ export function AppLayout() {
   const { quickTxModal, closeQuickTx } = useFinance();
 
   return (
-    <div className="flex min-h-dvh bg-[#1a1919] text-white">
+    <div className="flex min-h-dvh bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Sidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">

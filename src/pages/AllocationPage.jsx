@@ -64,7 +64,7 @@ export function AllocationPage() {
         mode: 'percentage',
         value: 0,
         targetType: 'envelope',
-        color: '#9810e6',
+        color: '#0a84ff',
       },
     ]);
   };
@@ -110,8 +110,8 @@ export function AllocationPage() {
       <div className="surface-card p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-white">Planificateur de répartition des revenus</h2>
-            <p className="text-xs text-[#817d7d]">
+            <h2 className="text-lg font-bold text-[var(--text-primary)]">Planificateur de répartition des revenus</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
               Distribuez vos revenus par enveloppes et coffres sous forme d’allocations internes
             </p>
           </div>
@@ -161,7 +161,7 @@ export function AllocationPage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="surface-card flex flex-col items-center justify-center p-5 lg:col-span-5">
-          <h3 className="mb-2 self-start text-sm font-bold text-white">Répartition visuelle</h3>
+          <h3 className="mb-2 self-start text-sm font-bold text-[var(--text-primary)]">Répartition visuelle</h3>
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -176,16 +176,16 @@ export function AllocationPage() {
                   {finalBreakdown
                     .filter((b) => b.amount > 0)
                     .map((entry) => (
-                      <Cell key={entry.ruleId} fill={entry.color || '#9810e6'} />
+                      <Cell key={entry.ruleId} fill={entry.color || '#0a84ff'} />
                     ))}
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#222020',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'var(--border-subtle)',
                     borderRadius: '12px',
                     fontSize: '12px',
-                    color: '#fff',
+                    color: 'var(--text-primary)',
                   }}
                   formatter={(v) => fmt(v)}
                 />
@@ -196,7 +196,7 @@ export function AllocationPage() {
             {finalBreakdown.map((item) => (
               <span
                 key={item.ruleId}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-2.5 py-1 text-[11px] text-[#a8a3a3]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-elevated)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)]"
               >
                 <span
                   className="h-2 w-2 rounded-full"
@@ -211,8 +211,8 @@ export function AllocationPage() {
         <div className="surface-card p-5 lg:col-span-7">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-white">Règles &amp; Montants suggérés</h3>
-              <p className="text-xs text-[#817d7d]">
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">Règles &amp; Montants suggérés</h3>
+              <p className="text-xs text-[var(--text-secondary)]">
                 Ajustez les pourcentages ou modifiez les montants avant de confirmer
               </p>
             </div>
@@ -235,20 +235,20 @@ export function AllocationPage() {
               return (
                 <div
                   key={rule.id}
-                  className="rounded-2xl border border-white/[0.07] bg-[#1a1919] p-3.5"
+                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <input
                       type="text"
                       value={rule.name}
                       onChange={(e) => handleRuleChange(rule.id, { name: e.target.value })}
-                      className="bg-transparent text-sm font-semibold text-white outline-none focus:text-[#c084fc]"
+                      className="bg-transparent text-sm font-semibold text-[var(--text-primary)] outline-none focus:text-[var(--brand-blue)]"
                     />
                     <div className="flex items-center gap-2">
                       <select
                         value={rule.mode}
                         onChange={(e) => handleRuleChange(rule.id, { mode: e.target.value })}
-                        className="rounded-lg border border-white/10 bg-[#222020] px-2 py-1 text-xs text-white outline-none"
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-xs text-[var(--text-primary)] outline-none"
                       >
                         <option value="percentage">%</option>
                         <option value="fixed">Fixe</option>
@@ -261,12 +261,12 @@ export function AllocationPage() {
                         onChange={(e) =>
                           handleRuleChange(rule.id, { value: Number(e.target.value) || 0 })
                         }
-                        className="w-20 rounded-lg border border-white/10 bg-[#222020] px-2.5 py-1 text-right text-xs font-bold text-white tabular-nums outline-none"
+                        className="w-20 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-right text-xs font-bold text-[var(--text-primary)] tabular-nums outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => handleDeleteRule(rule.id)}
-                        className="rounded-lg p-1.5 text-[#817d7d] hover:text-red-400"
+                        className="rounded-lg p-1.5 text-[var(--text-secondary)] hover:text-red-400"
                         aria-label="Supprimer la règle"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -283,7 +283,7 @@ export function AllocationPage() {
                           targetId: e.target.value || null,
                         })
                       }
-                      className="rounded-xl border border-white/10 bg-[#222020] px-3 py-2 text-xs text-[#a8a3a3] outline-none"
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--text-secondary)] outline-none"
                     >
                       <option value="">Enveloppe seule (suivi)</option>
                       {vaults
@@ -295,8 +295,8 @@ export function AllocationPage() {
                         ))}
                     </select>
 
-                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#222020] px-3 py-1.5">
-                      <span className="text-[11px] text-[#817d7d]">Alloué :</span>
+                    <div className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5">
+                      <span className="text-[11px] text-[var(--text-secondary)]">Alloué :</span>
                       <input
                         type="number"
                         min="0"
@@ -307,7 +307,7 @@ export function AllocationPage() {
                             [rule.id]: e.target.value,
                           }))
                         }
-                        className="w-28 bg-transparent text-right text-xs font-bold text-white tabular-nums outline-none"
+                        className="w-28 bg-transparent text-right text-xs font-bold text-[var(--text-primary)] tabular-nums outline-none"
                       />
                     </div>
                   </div>

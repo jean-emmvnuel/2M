@@ -97,26 +97,26 @@ export function DebtsPage() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="surface-card p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#817d7d]">Reste à rembourser</span>
+            <span className="text-xs text-[var(--text-secondary)]">Reste à rembourser</span>
             <ArrowUpRight className="h-4 w-4 text-red-400" />
           </div>
-          <p className="mt-2 text-xl font-extrabold text-white tabular-nums">
+          <p className="mt-2 text-xl font-extrabold text-[var(--text-primary)] tabular-nums">
             {fmt(debtSummary.remainingBorrowed)}
           </p>
         </div>
         <div className="surface-card p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#817d7d]">Créances à recevoir</span>
+            <span className="text-xs text-[var(--text-secondary)]">Créances à recevoir</span>
             <ArrowDownLeft className="h-4 w-4 text-emerald-400" />
           </div>
-          <p className="mt-2 text-xl font-extrabold text-white tabular-nums">
+          <p className="mt-2 text-xl font-extrabold text-[var(--text-primary)] tabular-nums">
             {fmt(debtSummary.remainingLent)}
           </p>
         </div>
         <div className="surface-card p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#817d7d]">Position nette</span>
-            <HandCoins className="h-4 w-4 text-[#c084fc]" />
+            <span className="text-xs text-[var(--text-secondary)]">Position nette</span>
+            <HandCoins className="h-4 w-4 text-[var(--brand-blue)]" />
           </div>
           <p
             className={`mt-2 text-xl font-extrabold tabular-nums ${
@@ -141,8 +141,8 @@ export function DebtsPage() {
               onClick={() => setTab(item.id)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 tab === item.id
-                  ? 'bg-[#9810e6] text-white'
-                  : 'border border-white/10 bg-[#222020] text-[#817d7d] hover:text-white'
+                  ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                  : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {item.label}
@@ -179,7 +179,7 @@ export function DebtsPage() {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') setSelectedDebtId(debt.id);
                 }}
-                className="surface-card cursor-pointer p-5 transition-colors hover:border-[#9810e6]/40"
+                className="surface-card cursor-pointer p-5 transition-colors hover:border-[var(--border-strong)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -192,35 +192,35 @@ export function DebtsPage() {
                     >
                       {isBorrowed ? 'Emprunté' : 'Prêté'}
                     </span>
-                    <h3 className="mt-1.5 text-base font-bold text-white">{debt.title}</h3>
-                    <p className="text-xs text-[#817d7d]">{debt.person}</p>
+                    <h3 className="mt-1.5 text-base font-bold text-[var(--text-primary)]">{debt.title}</h3>
+                    <p className="text-xs text-[var(--text-secondary)]">{debt.person}</p>
                   </div>
 
                   <div className="text-right">
-                    <p className="text-xs text-[#817d7d]">Restant</p>
-                    <p className="text-base font-extrabold text-white tabular-nums">
+                    <p className="text-xs text-[var(--text-secondary)]">Restant</p>
+                    <p className="text-base font-extrabold text-[var(--text-primary)] tabular-nums">
                       {fmt(remaining)}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-4">
-                  <div className="mb-1.5 flex justify-between text-[11px] text-[#817d7d]">
+                  <div className="mb-1.5 flex justify-between text-[11px] text-[var(--text-secondary)]">
                     <span>
                       Payé {fmt(debt.paidAmount)} sur {fmt(debt.totalAmount)}
                     </span>
-                    <span className="font-semibold text-white">{pct}%</span>
+                    <span className="font-semibold text-[var(--text-primary)]">{pct}%</span>
                   </div>
                   <ProgressBar
                     value={pct}
-                    color={isBorrowed ? '#9810e6' : '#22c55e'}
+                    color={isBorrowed ? '#0a84ff' : '#22c55e'}
                     height="h-2"
                   />
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs">
-                  <span className="inline-flex items-center gap-1.5 text-[#a8a3a3]">
-                    <CalendarClock className="h-3.5 w-3.5 text-[#c084fc]" />
+                <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
+                    <CalendarClock className="h-3.5 w-3.5 text-[var(--brand-blue)]" />
                     {debt.dueDate
                       ? due !== null && due <= 7 && remaining > 0
                         ? `Échéance dans ${Math.max(0, due)} j`
@@ -240,7 +240,7 @@ export function DebtsPage() {
                         });
                         setPayOpen(debt);
                       }}
-                      className="rounded-xl bg-[#9810e6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#a82df0]"
+                      className="rounded-xl bg-[var(--brand-blue)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:opacity-90"
                     >
                       {isBorrowed ? 'Rembourser' : 'Encaisser'}
                     </button>
@@ -260,32 +260,32 @@ export function DebtsPage() {
       >
         {selectedDebt && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-[#1a1919] p-4 text-xs space-y-2">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-xs space-y-2">
               <div className="flex justify-between">
-                <span className="text-[#817d7d]">Principal</span>
-                <span className="font-bold text-white tabular-nums">{fmt(selectedDebt.totalAmount)}</span>
+                <span className="text-[var(--text-secondary)]">Principal</span>
+                <span className="font-bold text-[var(--text-primary)] tabular-nums">{fmt(selectedDebt.totalAmount)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#817d7d]">Déjà réglé</span>
+                <span className="text-[var(--text-secondary)]">Déjà réglé</span>
                 <span className="font-bold text-emerald-400 tabular-nums">{fmt(selectedDebt.paidAmount)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#817d7d]">Échéancier</span>
-                <span className="text-white">{selectedDebt.schedule || 'Flexible'}</span>
+                <span className="text-[var(--text-secondary)]">Échéancier</span>
+                <span className="text-[var(--text-primary)]">{selectedDebt.schedule || 'Flexible'}</span>
               </div>
               {selectedDebt.note && (
-                <div className="border-t border-white/[0.06] pt-2 text-[#a8a3a3]">
+                <div className="border-t border-[var(--border-subtle)] pt-2 text-[var(--text-secondary)]">
                   {selectedDebt.note}
                 </div>
               )}
             </div>
 
             <div>
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#817d7d]">
+              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                 Historique des paiements
               </h4>
               {!selectedDebt.payments?.length ? (
-                <p className="rounded-2xl border border-white/[0.06] bg-[#1a1919] p-4 text-center text-xs text-[#817d7d]">
+                <p className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-center text-xs text-[var(--text-secondary)]">
                   Aucun paiement enregistré.
                 </p>
               ) : (
@@ -293,13 +293,13 @@ export function DebtsPage() {
                   {selectedDebt.payments.map((p) => (
                     <div
                       key={p.id}
-                      className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#1a1919] px-3.5 py-2.5 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs"
                     >
                       <div>
-                        <p className="font-medium text-white">{p.note}</p>
-                        <p className="text-[11px] text-[#817d7d]">{formatShortDate(p.date)}</p>
+                        <p className="font-medium text-[var(--text-primary)]">{p.note}</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">{formatShortDate(p.date)}</p>
                       </div>
-                      <span className="font-bold text-white tabular-nums">{fmt(p.amount)}</span>
+                      <span className="font-bold text-[var(--text-primary)] tabular-nums">{fmt(p.amount)}</span>
                     </div>
                   ))}
                 </div>
@@ -325,14 +325,14 @@ export function DebtsPage() {
         subtitle="Suivez un emprunt ou un prêt accordé"
       >
         <form onSubmit={handleAddDebt} className="space-y-4">
-          <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#1a1919] p-1.5">
+          <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1.5">
             <button
               type="button"
               onClick={() => setForm((p) => ({ ...p, direction: 'borrowed' }))}
               className={`rounded-xl py-2 text-xs font-semibold ${
                 form.direction === 'borrowed'
                   ? 'bg-red-500/20 text-red-400 border border-red-500/30'
-                  : 'text-[#817d7d]'
+                  : 'text-[var(--text-secondary)]'
               }`}
             >
               J’ai emprunté
@@ -343,7 +343,7 @@ export function DebtsPage() {
               className={`rounded-xl py-2 text-xs font-semibold ${
                 form.direction === 'lent'
                   ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                  : 'text-[#817d7d]'
+                  : 'text-[var(--text-secondary)]'
               }`}
             >
               J’ai prêté

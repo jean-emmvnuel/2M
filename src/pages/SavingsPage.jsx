@@ -40,7 +40,7 @@ export function SavingsPage() {
     targetAmount: '',
     targetDate: toInputDate(new Date(Date.now() + 90 * 86400000)),
     icon: 'ShieldCheck',
-    color: '#9810e6',
+    color: '#0a84ff',
   });
 
   const [moveForm, setMoveForm] = useState({
@@ -73,7 +73,7 @@ export function SavingsPage() {
       targetAmount: '',
       targetDate: toInputDate(new Date(Date.now() + 90 * 86400000)),
       icon: 'ShieldCheck',
-      color: '#9810e6',
+      color: '#0a84ff',
     });
     setVaultFormOpen(true);
   };
@@ -87,7 +87,7 @@ export function SavingsPage() {
       targetAmount: String(vault.targetAmount),
       targetDate: vault.targetDate ? toInputDate(vault.targetDate) : toInputDate(),
       icon: vault.icon || 'ShieldCheck',
-      color: vault.color || '#9810e6',
+      color: vault.color || '#0a84ff',
     });
     setVaultFormOpen(true);
   };
@@ -150,8 +150,8 @@ export function SavingsPage() {
       <div className="surface-card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-[#817d7d]">Épargne totale</p>
-            <p className="mt-1 text-3xl font-extrabold text-white tabular-nums">
+            <p className="text-xs font-medium text-[var(--text-secondary)]">Épargne totale</p>
+            <p className="mt-1 text-3xl font-extrabold text-[var(--text-primary)] tabular-nums">
               {fmt(totalSavings)}
             </p>
           </div>
@@ -162,22 +162,22 @@ export function SavingsPage() {
           </button>
         </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-3 border-t border-white/[0.06] pt-4">
+        <div className="mt-5 grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)] pt-4">
           <div>
-            <p className="text-[11px] text-[#817d7d]">Objectifs actifs</p>
-            <p className="mt-0.5 text-base font-bold text-white tabular-nums">
+            <p className="text-[11px] text-[var(--text-secondary)]">Objectifs actifs</p>
+            <p className="mt-0.5 text-base font-bold text-[var(--text-primary)] tabular-nums">
               {vaults.filter((v) => !v.archived).length}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-[#817d7d]">Atteints</p>
+            <p className="text-[11px] text-[var(--text-secondary)]">Atteints</p>
             <p className="mt-0.5 text-base font-bold text-emerald-400 tabular-nums">
               {achievedCount}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-[#817d7d]">Cible totale</p>
-            <p className="mt-0.5 text-base font-bold text-white tabular-nums">
+            <p className="text-[11px] text-[var(--text-secondary)]">Cible totale</p>
+            <p className="mt-0.5 text-base font-bold text-[var(--text-primary)] tabular-nums">
               {fmt(totalSavingsTarget)}
             </p>
           </div>
@@ -191,8 +191,8 @@ export function SavingsPage() {
             onClick={() => setShowArchived(false)}
             className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               !showArchived
-                ? 'bg-[#9810e6] text-white'
-                : 'border border-white/10 bg-[#222020] text-[#817d7d] hover:text-white'
+                ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             Coffres actifs
@@ -202,8 +202,8 @@ export function SavingsPage() {
             onClick={() => setShowArchived(true)}
             className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               showArchived
-                ? 'bg-[#9810e6] text-white'
-                : 'border border-white/10 bg-[#222020] text-[#817d7d] hover:text-white'
+                ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             Archivés
@@ -247,7 +247,7 @@ export function SavingsPage() {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') setSelectedVaultId(vault.id);
                 }}
-                className="surface-card cursor-pointer p-5 transition-all hover:border-[#9810e6]/45"
+                className="surface-card cursor-pointer p-5 transition-all hover:border-[var(--border-strong)]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
@@ -258,25 +258,25 @@ export function SavingsPage() {
                       <DynamicIcon name={vault.icon} className="h-5 w-5" />
                     </div>
                     <div>
-                      <span className="inline-block rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium text-[#a8a3a3]">
+                      <span className="inline-block rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
                         {vault.category || 'Objectif'}
                       </span>
-                      <h3 className="mt-1 text-base font-bold text-white">{vault.name}</h3>
+                      <h3 className="mt-1 text-base font-bold text-[var(--text-primary)]">{vault.name}</h3>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-[#c084fc] tabular-nums">{pct}%</span>
+                  <span className="text-xs font-bold text-[var(--brand-blue)] tabular-nums">{pct}%</span>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <p className="text-[#817d7d]">Épargné</p>
-                    <p className="mt-0.5 font-bold text-white tabular-nums">
+                    <p className="text-[var(--text-secondary)]">Épargné</p>
+                    <p className="mt-0.5 font-bold text-[var(--text-primary)] tabular-nums">
                       {fmt(vault.currentAmount)}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[#817d7d]">Objectif</p>
-                    <p className="mt-0.5 font-bold text-white tabular-nums">
+                    <p className="text-[var(--text-secondary)]">Objectif</p>
+                    <p className="mt-0.5 font-bold text-[var(--text-primary)] tabular-nums">
                       {fmt(vault.targetAmount)}
                     </p>
                   </div>
@@ -284,12 +284,12 @@ export function SavingsPage() {
 
                 <ProgressBar
                   value={pct}
-                  color={vault.color || '#9810e6'}
+                  color={vault.color || '#0a84ff'}
                   height="h-2"
                   className="mt-3"
                 />
 
-                <div className="mt-3 flex items-center justify-between text-[11px] text-[#817d7d]">
+                <div className="mt-3 flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
                   <span>
                     {vault.targetDate ? `Échéance : ${formatShortDate(vault.targetDate)}` : 'Sans échéance'}
                   </span>
@@ -297,7 +297,7 @@ export function SavingsPage() {
                 </div>
 
                 <div
-                  className="mt-4 flex gap-2 border-t border-white/[0.06] pt-3"
+                  className="mt-4 flex gap-2 border-t border-[var(--border-subtle)] pt-3"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button
@@ -331,22 +331,22 @@ export function SavingsPage() {
       >
         {selectedVault && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-[#1a1919] p-4">
-              <div className="flex items-center justify-between text-xs text-[#817d7d]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
+              <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
                 <span>Progression</span>
-                <span className="font-bold text-white">
+                <span className="font-bold text-[var(--text-primary)]">
                   {calculatePercentageInt(selectedVault.currentAmount, selectedVault.targetAmount)}%
                 </span>
               </div>
-              <p className="mt-1 text-2xl font-extrabold text-white tabular-nums">
+              <p className="mt-1 text-2xl font-extrabold text-[var(--text-primary)] tabular-nums">
                 {fmt(selectedVault.currentAmount)}{' '}
-                <span className="text-sm font-medium text-[#817d7d]">
+                <span className="text-sm font-medium text-[var(--text-secondary)]">
                   / {fmt(selectedVault.targetAmount)}
                 </span>
               </p>
               <ProgressBar
                 value={calculatePercentageInt(selectedVault.currentAmount, selectedVault.targetAmount)}
-                color={selectedVault.color || '#9810e6'}
+                color={selectedVault.color || '#0a84ff'}
                 className="mt-3"
               />
             </div>
@@ -392,11 +392,11 @@ export function SavingsPage() {
             </div>
 
             <div>
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#817d7d]">
+              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                 Historique des contributions
               </h4>
               {!selectedVault.contributions?.length ? (
-                <p className="rounded-2xl border border-white/[0.06] bg-[#1a1919] p-4 text-center text-xs text-[#817d7d]">
+                <p className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-center text-xs text-[var(--text-secondary)]">
                   Aucune contribution pour le moment.
                 </p>
               ) : (
@@ -404,11 +404,11 @@ export function SavingsPage() {
                   {selectedVault.contributions.map((c) => (
                     <div
                       key={c.id}
-                      className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#1a1919] px-3.5 py-2.5 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs"
                     >
                       <div>
-                        <p className="font-medium text-white">{c.note || c.type}</p>
-                        <p className="text-[11px] text-[#817d7d]">{formatShortDate(c.date)}</p>
+                        <p className="font-medium text-[var(--text-primary)]">{c.note || c.type}</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">{formatShortDate(c.date)}</p>
                       </div>
                       <span
                         className={`font-bold tabular-nums ${
@@ -482,8 +482,8 @@ export function SavingsPage() {
                   onClick={() => setFormState((p) => ({ ...p, icon: vi.id, color: vi.color }))}
                   className={`flex flex-col items-center gap-1 rounded-xl border p-2.5 text-[11px] transition-colors ${
                     formState.icon === vi.id
-                      ? 'border-[#9810e6] bg-[#9810e6]/15 text-white'
-                      : 'border-white/10 bg-[#1a1919] text-[#817d7d] hover:text-white'
+                      ? 'border-[var(--brand-blue)] bg-[var(--brand-blue-soft)] text-[var(--text-primary)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <DynamicIcon name={vi.id} className="h-4 w-4" style={{ color: vi.color }} />

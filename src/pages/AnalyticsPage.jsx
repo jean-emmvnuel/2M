@@ -67,7 +67,7 @@ export function AnalyticsPage() {
       return {
         name: cat.label,
         value: item.amount,
-        color: cat.color || '#9810e6',
+        color: cat.color || '#0a84ff',
       };
     });
   }, [transactions]);
@@ -116,20 +116,20 @@ export function AnalyticsPage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-white">Analytique financière</h2>
-          <p className="text-xs text-[#817d7d]">
+          <h2 className="text-xl font-bold text-[var(--text-primary)]">Analytique financière</h2>
+          <p className="text-xs text-[var(--text-secondary)]">
             Analyse détaillée de votre trésorerie, catégories, épargne, dettes et abonnements
           </p>
         </div>
 
-        <div className="flex rounded-2xl border border-white/10 bg-[#222020] p-1">
+        <div className="flex rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
           {['weekly', 'monthly', 'yearly'].map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setPeriod(p)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                period === p ? 'bg-[#9810e6] text-white' : 'text-[#817d7d] hover:text-white'
+                period === p ? 'bg-[var(--accent)] text-[var(--accent-fg)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {PERIOD_LABELS[p]}
@@ -140,14 +140,14 @@ export function AnalyticsPage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="surface-card p-5">
-          <h3 className="text-sm font-bold text-white">Revenus vs Dépenses</h3>
-          <p className="mb-4 text-xs text-[#817d7d]">
+          <h3 className="text-sm font-bold text-[var(--text-primary)]">Revenus vs Dépenses</h3>
+          <p className="mb-4 text-xs text-[var(--text-secondary)]">
             Comparaison des flux ({PERIOD_LABELS[period]})
           </p>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={cashflowSeries} margin={{ top: 5, right: 8, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
                 <XAxis dataKey="label" tick={{ fill: '#817d7d', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis
                   tick={{ fill: '#817d7d', fontSize: 11 }}
@@ -157,14 +157,14 @@ export function AnalyticsPage() {
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#222020',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'var(--border-subtle)',
                     borderRadius: '12px',
                     fontSize: '12px',
                   }}
                   formatter={(v) => fmt(v)}
                 />
-                <Bar dataKey="income" name="Revenus" fill="#9810e6" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="income" name="Revenus" fill="#0a84ff" radius={[6, 6, 0, 0]} />
                 <Bar dataKey="expenses" name="Dépenses" fill="#524d4d" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -172,8 +172,8 @@ export function AnalyticsPage() {
         </div>
 
         <div className="surface-card p-5">
-          <h3 className="text-sm font-bold text-white">Dépenses par catégorie</h3>
-          <p className="mb-4 text-xs text-[#817d7d]">Répartition du mois en cours</p>
+          <h3 className="text-sm font-bold text-[var(--text-primary)]">Dépenses par catégorie</h3>
+          <p className="mb-4 text-xs text-[var(--text-secondary)]">Répartition du mois en cours</p>
           <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-2">
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -192,8 +192,8 @@ export function AnalyticsPage() {
                   </Pie>
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#222020',
-                      borderColor: 'rgba(255,255,255,0.1)',
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-subtle)',
                       borderRadius: '12px',
                       fontSize: '12px',
                     }}
@@ -205,11 +205,11 @@ export function AnalyticsPage() {
             <div className="space-y-2">
               {categoryData.slice(0, 5).map((item) => (
                 <div key={item.name} className="flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-2 text-[#a8a3a3]">
+                  <span className="flex items-center gap-2 text-[var(--text-secondary)]">
                     <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
                     {item.name}
                   </span>
-                  <span className="font-semibold text-white tabular-nums">{fmt(item.value)}</span>
+                  <span className="font-semibold text-[var(--text-primary)] tabular-nums">{fmt(item.value)}</span>
                 </div>
               ))}
             </div>
@@ -219,18 +219,18 @@ export function AnalyticsPage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="surface-card p-5">
-          <h3 className="text-sm font-bold text-white">Évolution de l’épargne</h3>
-          <p className="mb-4 text-xs text-[#817d7d]">Croissance cumulée des coffres</p>
+          <h3 className="text-sm font-bold text-[var(--text-primary)]">Évolution de l’épargne</h3>
+          <p className="mb-4 text-xs text-[var(--text-secondary)]">Croissance cumulée des coffres</p>
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={savingsEvolution} margin={{ top: 5, right: 8, left: -16, bottom: 0 }}>
                 <defs>
                   <linearGradient id="savingsGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#9810e6" stopOpacity={0.45} />
-                    <stop offset="95%" stopColor="#9810e6" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#0a84ff" stopOpacity={0.45} />
+                    <stop offset="95%" stopColor="#0a84ff" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
                 <XAxis dataKey="label" tick={{ fill: '#817d7d', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis
                   tick={{ fill: '#817d7d', fontSize: 11 }}
@@ -240,26 +240,26 @@ export function AnalyticsPage() {
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#222020',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'var(--border-subtle)',
                     borderRadius: '12px',
                     fontSize: '12px',
                   }}
                   formatter={(v) => fmt(v)}
                 />
-                <Area type="monotone" dataKey="savings" name="Épargne" stroke="#9810e6" strokeWidth={2.5} fill="url(#savingsGrad)" />
+                <Area type="monotone" dataKey="savings" name="Épargne" stroke="#0a84ff" strokeWidth={2.5} fill="url(#savingsGrad)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         <div className="surface-card p-5">
-          <h3 className="text-sm font-bold text-white">Solde financier net mensuel</h3>
-          <p className="mb-4 text-xs text-[#817d7d]">Revenus moins dépenses par période</p>
+          <h3 className="text-sm font-bold text-[var(--text-primary)]">Solde financier net mensuel</h3>
+          <p className="mb-4 text-xs text-[var(--text-secondary)]">Revenus moins dépenses par période</p>
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={cashflowSeries} margin={{ top: 5, right: 8, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
                 <XAxis dataKey="label" tick={{ fill: '#817d7d', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis
                   tick={{ fill: '#817d7d', fontSize: 11 }}
@@ -269,8 +269,8 @@ export function AnalyticsPage() {
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#222020',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'var(--border-subtle)',
                     borderRadius: '12px',
                     fontSize: '12px',
                   }}
@@ -285,12 +285,12 @@ export function AnalyticsPage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="surface-card p-5">
-          <h3 className="text-sm font-bold text-white">Évolution des dettes</h3>
-          <p className="mb-4 text-xs text-[#817d7d]">Payé vs reste à régler</p>
+          <h3 className="text-sm font-bold text-[var(--text-primary)]">Évolution des dettes</h3>
+          <p className="mb-4 text-xs text-[var(--text-secondary)]">Payé vs reste à régler</p>
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={debtData} layout="vertical" margin={{ top: 0, right: 12, left: 12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" horizontal={false} />
                 <XAxis
                   type="number"
                   tick={{ fill: '#817d7d', fontSize: 11 }}
@@ -301,8 +301,8 @@ export function AnalyticsPage() {
                 <YAxis dataKey="name" type="category" tick={{ fill: '#a8a3a3', fontSize: 11 }} axisLine={false} tickLine={false} width={90} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#222020',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'var(--border-subtle)',
                     borderRadius: '12px',
                     fontSize: '12px',
                   }}
@@ -318,8 +318,8 @@ export function AnalyticsPage() {
         <div className="surface-card p-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-white">Coût des abonnements</h3>
-              <p className="text-xs text-[#817d7d]">
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">Coût des abonnements</h3>
+              <p className="text-xs text-[var(--text-secondary)]">
                 Équivalent mensuel : {fmt(subscriptionCosts.monthlyTotal)}
               </p>
             </div>
@@ -328,10 +328,10 @@ export function AnalyticsPage() {
             {subscriptionBreakdown.map((sub) => (
               <div
                 key={sub.name}
-                className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#1a1919] px-3.5 py-2.5 text-xs"
+                className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs"
               >
-                <span className="font-medium text-white">{sub.name}</span>
-                <span className="font-bold text-[#c084fc] tabular-nums">{fmt(sub.amount)}</span>
+                <span className="font-medium text-[var(--text-primary)]">{sub.name}</span>
+                <span className="font-bold text-[var(--brand-blue)] tabular-nums">{fmt(sub.amount)}</span>
               </div>
             ))}
           </div>

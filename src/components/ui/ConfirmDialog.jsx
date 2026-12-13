@@ -6,24 +6,26 @@ export function ConfirmDialog({
   open,
   onClose,
   onConfirm,
-  title = 'Confirm action',
-  message = 'Are you sure you want to proceed?',
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  title = 'Confirmer l’action',
+  message = 'Voulez-vous vraiment continuer ?',
+  confirmLabel = 'Confirmer',
+  cancelLabel = 'Annuler',
   variant = 'danger',
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-sm">
       <div className="flex flex-col gap-5">
-        <div className="flex items-start gap-3 rounded-2xl border border-white/5 bg-[#1a1919] p-4">
+        <div className="flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
           <div
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-              variant === 'danger' ? 'bg-red-500/15 text-red-400' : 'bg-[#9810e6]/15 text-[#c084fc]'
+              variant === 'danger'
+                ? 'bg-red-500/15 text-red-500'
+                : 'bg-[var(--brand-blue-soft)] text-[var(--brand-blue)]'
             }`}
           >
             <AlertTriangle className="h-5 w-5" />
           </div>
-          <p className="text-sm leading-relaxed text-[#a8a3a3]">{message}</p>
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{message}</p>
         </div>
 
         <div className="flex gap-3">

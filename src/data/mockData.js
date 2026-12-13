@@ -250,7 +250,7 @@ export const INITIAL_VAULTS = [
     currentAmount: 685000,
     targetDate: daysAhead(75),
     icon: 'Laptop',
-    color: '#9810e6',
+    color: '#0a84ff',
     archived: false,
     contributions: [
       { id: 'vc_4', type: 'deposit', amount: 100000, date: daysAgo(7), accountId: 'acc_wave', note: 'Part mission freelance' },
@@ -294,7 +294,7 @@ export const INITIAL_VAULTS = [
 
 export const INITIAL_ALLOCATION_RULES = [
   { id: 'rule_daily', name: 'Dépenses quotidiennes', mode: 'percentage', value: 45, targetType: 'envelope', color: '#3b82f6' },
-  { id: 'rule_savings', name: 'Épargne', mode: 'percentage', value: 20, targetType: 'vault', targetId: 'vault_emergency', color: '#9810e6' },
+  { id: 'rule_savings', name: 'Épargne', mode: 'percentage', value: 20, targetType: 'vault', targetId: 'vault_emergency', color: '#0a84ff' },
   { id: 'rule_debt', name: 'Remboursement dettes', mode: 'percentage', value: 15, targetType: 'debt', color: '#f43f5e' },
   { id: 'rule_leisure', name: 'Loisirs', mode: 'percentage', value: 10, targetType: 'envelope', color: '#f59e0b' },
   { id: 'rule_projects', name: 'Projets', mode: 'percentage', value: 10, targetType: 'vault', targetId: 'vault_laptop', color: '#22c55e' },
@@ -486,7 +486,7 @@ export const INITIAL_NOTIFICATIONS = [
 export const INITIAL_PREFS = {
   currency: 'XOF',
   hideBalance: false,
-  theme: 'dark',
+  theme: 'light',
   notifications: {
     subscriptions: true,
     debts: true,

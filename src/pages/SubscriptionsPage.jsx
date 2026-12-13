@@ -123,26 +123,26 @@ export function SubscriptionsPage() {
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="surface-card p-4">
-          <p className="text-xs text-[#817d7d]">Coût mensuel</p>
-          <p className="mt-1.5 text-2xl font-extrabold text-white tabular-nums">
+          <p className="text-xs text-[var(--text-secondary)]">Coût mensuel</p>
+          <p className="mt-1.5 text-2xl font-extrabold text-[var(--text-primary)] tabular-nums">
             {fmt(subscriptionCosts.monthlyTotal)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#c084fc]">
+          <p className="mt-0.5 text-[11px] text-[var(--brand-blue)]">
             {subscriptionCosts.activeCount} service(s) actif(s)
           </p>
         </div>
 
         <div className="surface-card p-4">
-          <p className="text-xs text-[#817d7d]">Estimation annuelle</p>
-          <p className="mt-1.5 text-2xl font-extrabold text-white tabular-nums">
+          <p className="text-xs text-[var(--text-secondary)]">Estimation annuelle</p>
+          <p className="mt-1.5 text-2xl font-extrabold text-[var(--text-primary)] tabular-nums">
             {fmt(subscriptionCosts.annualTotal)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#817d7d]">Projection sur 12 mois</p>
+          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">Projection sur 12 mois</p>
         </div>
 
         <div className="surface-card flex flex-col justify-between p-4">
-          <p className="text-xs text-[#817d7d]">Services en pause</p>
-          <p className="mt-1 text-2xl font-extrabold text-white tabular-nums">
+          <p className="text-xs text-[var(--text-secondary)]">Services en pause</p>
+          <p className="mt-1 text-2xl font-extrabold text-[var(--text-primary)] tabular-nums">
             {subscriptions.filter((s) => s.status === 'paused').length}
           </p>
           <button type="button" onClick={openCreate} className="btn-primary mt-2 py-2 text-xs">
@@ -160,8 +160,8 @@ export function SubscriptionsPage() {
             onClick={() => setFilter(status)}
             className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               filter === status
-                ? 'bg-[#9810e6] text-white'
-                : 'border border-white/10 bg-[#222020] text-[#817d7d] hover:text-white'
+                ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             {FILTER_LABELS[status]}
@@ -197,18 +197,18 @@ export function SubscriptionsPage() {
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-bold text-white">{sub.name}</h3>
+                        <h3 className="text-sm font-bold text-[var(--text-primary)]">{sub.name}</h3>
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
                             isPaused
-                              ? 'bg-white/10 text-[#817d7d]'
+                              ? 'bg-[var(--bg-hover)] text-[var(--text-secondary)]'
                               : 'bg-emerald-500/15 text-emerald-400'
                           }`}
                         >
                           {isPaused ? 'En pause' : 'Actif'}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-[#817d7d]">
+                      <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                         {accountMap.get(sub.accountId) || 'Compte'} •{' '}
                         {FREQ_LABELS[sub.frequency] || sub.frequency}
                       </p>
@@ -216,10 +216,10 @@ export function SubscriptionsPage() {
                   </div>
 
                   <div className="text-right">
-                    <p className="text-base font-extrabold text-white tabular-nums">
+                    <p className="text-base font-extrabold text-[var(--text-primary)] tabular-nums">
                       {fmt(sub.amount)}
                     </p>
-                    <p className="text-[11px] text-[#817d7d]">
+                    <p className="text-[11px] text-[var(--text-secondary)]">
                       {due !== null && due <= 3 && !isPaused
                         ? `Dans ${Math.max(0, due)} j`
                         : formatShortDate(sub.nextPaymentDate)}
@@ -227,12 +227,12 @@ export function SubscriptionsPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
                   <div className="flex gap-1.5">
                     <button
                       type="button"
                       onClick={() => openEdit(sub)}
-                      className="rounded-xl border border-white/10 bg-[#1a1919] p-2 text-[#a8a3a3] hover:text-white"
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                       aria-label="Modifier l’abonnement"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
@@ -246,7 +246,7 @@ export function SubscriptionsPage() {
                           'info'
                         );
                       }}
-                      className="rounded-xl border border-white/10 bg-[#1a1919] p-2 text-[#a8a3a3] hover:text-white"
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                       aria-label={isPaused ? 'Reprendre' : 'Mettre en pause'}
                     >
                       {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
@@ -254,7 +254,7 @@ export function SubscriptionsPage() {
                     <button
                       type="button"
                       onClick={() => setConfirmDelete(sub)}
-                      className="rounded-xl border border-white/10 bg-[#1a1919] p-2 text-[#a8a3a3] hover:text-red-400"
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2 text-[var(--text-secondary)] hover:text-red-400"
                       aria-label="Supprimer l’abonnement"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -265,7 +265,7 @@ export function SubscriptionsPage() {
                     <button
                       type="button"
                       onClick={() => handlePayNow(sub)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#9810e6]/15 px-3 py-1.5 text-xs font-semibold text-[#d8b4fe] transition-colors hover:bg-[#9810e6] hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--brand-blue-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-blue)] transition-colors hover:bg-[var(--brand-blue)] hover:text-[var(--text-primary)]"
                     >
                       <Zap className="h-3.5 w-3.5" />
                       Simuler le paiement

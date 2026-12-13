@@ -41,10 +41,10 @@ export function BudgetsPage() {
     >
       <div className="surface-card flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
-          <p className="text-xs text-[#817d7d]">Enveloppe budgétaire mensuelle</p>
-          <p className="mt-1 text-2xl font-extrabold text-white tabular-nums">
+          <p className="text-xs text-[var(--text-secondary)]">Enveloppe budgétaire mensuelle</p>
+          <p className="mt-1 text-2xl font-extrabold text-[var(--text-primary)] tabular-nums">
             {fmt(totalSpent)}{' '}
-            <span className="text-sm font-medium text-[#817d7d]">/ {fmt(totalBudget)}</span>
+            <span className="text-sm font-medium text-[var(--text-secondary)]">/ {fmt(totalBudget)}</span>
           </p>
         </div>
         <button
@@ -68,7 +68,7 @@ export function BudgetsPage() {
               ? '#ef4444'
               : b.status === 'warning'
               ? '#f59e0b'
-              : '#9810e6';
+              : '#0a84ff';
 
           return (
             <div key={b.id} className="surface-card p-5">
@@ -81,8 +81,8 @@ export function BudgetsPage() {
                     <DynamicIcon name={cat.icon} className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-white">{cat.label}</h3>
-                    <p className="text-xs text-[#817d7d] tabular-nums">
+                    <h3 className="text-sm font-bold text-[var(--text-primary)]">{cat.label}</h3>
+                    <p className="text-xs text-[var(--text-secondary)] tabular-nums">
                       Plafond : {fmt(b.limit)}
                     </p>
                   </div>
@@ -107,7 +107,7 @@ export function BudgetsPage() {
                       deleteBudget(b.id);
                       showToast('Budget supprimé', 'info');
                     }}
-                    className="rounded-lg p-1.5 text-[#817d7d] hover:text-red-400"
+                    className="rounded-lg p-1.5 text-[var(--text-secondary)] hover:text-red-400"
                     aria-label="Supprimer le budget"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -118,7 +118,7 @@ export function BudgetsPage() {
               <div className="mt-4">
                 <ProgressBar value={b.percentage} color={barColor} height="h-2.5" />
                 <div className="mt-2.5 flex items-center justify-between text-xs">
-                  <span className="text-[#a8a3a3] tabular-nums">Dépensé : {fmt(b.spent)}</span>
+                  <span className="text-[var(--text-secondary)] tabular-nums">Dépensé : {fmt(b.spent)}</span>
                   <span
                     className={`font-semibold tabular-nums ${
                       b.remaining < 0 ? 'text-red-400' : 'text-emerald-400'

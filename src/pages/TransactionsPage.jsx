@@ -105,8 +105,8 @@ export function TransactionsPage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-white">Historique des transactions</h2>
-          <p className="text-xs text-[#817d7d]">
+          <h2 className="text-xl font-bold text-[var(--text-primary)]">Historique des transactions</h2>
+          <p className="text-xs text-[var(--text-secondary)]">
             {filtered.length} opération(s) correspondant aux filtres
           </p>
         </div>
@@ -122,19 +122,19 @@ export function TransactionsPage() {
 
       <div className="grid grid-cols-3 gap-3">
         <div className="surface-card p-3.5">
-          <p className="text-[11px] text-[#817d7d]">Revenus</p>
+          <p className="text-[11px] text-[var(--text-secondary)]">Revenus</p>
           <p className="mt-1 text-sm font-bold text-emerald-400 tabular-nums sm:text-base">
             +{fmt(summary.income)}
           </p>
         </div>
         <div className="surface-card p-3.5">
-          <p className="text-[11px] text-[#817d7d]">Dépenses</p>
-          <p className="mt-1 text-sm font-bold text-white tabular-nums sm:text-base">
+          <p className="text-[11px] text-[var(--text-secondary)]">Dépenses</p>
+          <p className="mt-1 text-sm font-bold text-[var(--text-primary)] tabular-nums sm:text-base">
             -{fmt(summary.expenses)}
           </p>
         </div>
         <div className="surface-card p-3.5">
-          <p className="text-[11px] text-[#817d7d]">Flux net</p>
+          <p className="text-[11px] text-[var(--text-secondary)]">Flux net</p>
           <p
             className={`mt-1 text-sm font-bold tabular-nums sm:text-base ${
               summary.net >= 0 ? 'text-emerald-400' : 'text-red-400'
@@ -147,7 +147,7 @@ export function TransactionsPage() {
 
       <div className="surface-card space-y-3 p-4">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#817d7d]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
           <input
             type="text"
             value={search}
@@ -165,8 +165,8 @@ export function TransactionsPage() {
               onClick={() => setTypeFilter(t)}
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
                 typeFilter === t
-                  ? 'bg-[#9810e6] text-white'
-                  : 'border border-white/10 bg-[#1a1919] text-[#817d7d] hover:text-white'
+                  ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                  : 'border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {TYPE_LABELS[t]}
@@ -176,7 +176,7 @@ export function TransactionsPage() {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="relative">
-            <Filter className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#817d7d]" />
+            <Filter className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-secondary)]" />
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
@@ -192,7 +192,7 @@ export function TransactionsPage() {
           </div>
 
           <div className="relative">
-            <Calendar className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#817d7d]" />
+            <Calendar className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-secondary)]" />
             <select
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
@@ -228,7 +228,7 @@ export function TransactionsPage() {
           }
         />
       ) : (
-        <div className="surface-card divide-y divide-white/[0.04] p-2">
+        <div className="surface-card divide-y divide-[var(--border-subtle)] p-2">
           {filtered.map((tx) => (
             <TransactionRow
               key={tx.id}
@@ -248,56 +248,56 @@ export function TransactionsPage() {
       >
         {selectedTx && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-[#1a1919] p-4 text-center">
-              <p className="text-xs uppercase tracking-wider text-[#817d7d]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-center">
+              <p className="text-xs uppercase tracking-wider text-[var(--text-secondary)]">
                 {TYPE_LABELS[selectedTx.type] || selectedTx.type}
               </p>
               <p
                 className={`mt-1 text-3xl font-extrabold tabular-nums ${
-                  selectedTx.type === 'income' ? 'text-emerald-400' : 'text-white'
+                  selectedTx.type === 'income' ? 'text-emerald-400' : 'text-[var(--text-primary)]'
                 }`}
               >
                 {selectedTx.type === 'income' ? '+' : selectedTx.type === 'expense' ? '-' : ''}
                 {fmt(selectedTx.amount)}
               </p>
-              <p className="mt-1 text-sm font-semibold text-white">{selectedTx.title}</p>
+              <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">{selectedTx.title}</p>
             </div>
 
-            <div className="space-y-2.5 rounded-2xl border border-white/[0.06] bg-[#1a1919] p-4 text-xs">
+            <div className="space-y-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-xs">
               <div className="flex justify-between">
-                <span className="text-[#817d7d]">Catégorie</span>
-                <span className="font-medium text-white">
+                <span className="text-[var(--text-secondary)]">Catégorie</span>
+                <span className="font-medium text-[var(--text-primary)]">
                   {getCategoryById(selectedTx.category).label}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#817d7d]">Compte</span>
-                <span className="font-medium text-white">
+                <span className="text-[var(--text-secondary)]">Compte</span>
+                <span className="font-medium text-[var(--text-primary)]">
                   {accountMap.get(selectedTx.accountId) || 'Compte'}
                 </span>
               </div>
               {selectedTx.toAccountId && (
                 <div className="flex justify-between">
-                  <span className="text-[#817d7d]">Destination</span>
-                  <span className="font-medium text-white">
+                  <span className="text-[var(--text-secondary)]">Destination</span>
+                  <span className="font-medium text-[var(--text-primary)]">
                     {accountMap.get(selectedTx.toAccountId) || 'Compte'}
                   </span>
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-[#817d7d]">Date</span>
-                <span className="font-medium text-white">{formatShortDate(selectedTx.date)}</span>
+                <span className="text-[var(--text-secondary)]">Date</span>
+                <span className="font-medium text-[var(--text-primary)]">{formatShortDate(selectedTx.date)}</span>
               </div>
               {selectedTx.description && (
-                <div className="border-t border-white/[0.06] pt-2.5">
-                  <span className="block text-[#817d7d]">Description</span>
-                  <span className="mt-1 block text-white">{selectedTx.description}</span>
+                <div className="border-t border-[var(--border-subtle)] pt-2.5">
+                  <span className="block text-[var(--text-secondary)]">Description</span>
+                  <span className="mt-1 block text-[var(--text-primary)]">{selectedTx.description}</span>
                 </div>
               )}
               {selectedTx.note && (
-                <div className="border-t border-white/[0.06] pt-2.5">
-                  <span className="block text-[#817d7d]">Note</span>
-                  <span className="mt-1 block text-white">{selectedTx.note}</span>
+                <div className="border-t border-[var(--border-subtle)] pt-2.5">
+                  <span className="block text-[var(--text-secondary)]">Note</span>
+                  <span className="mt-1 block text-[var(--text-primary)]">{selectedTx.note}</span>
                 </div>
               )}
             </div>

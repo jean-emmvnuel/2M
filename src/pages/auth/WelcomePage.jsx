@@ -34,22 +34,22 @@ export function WelcomePage() {
         <Logo size="lg" showSubtitle />
         <Link
           to="/login"
-          className="rounded-xl border border-white/10 bg-[#222020] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#292727]"
+          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
         >
           Connexion
         </Link>
       </div>
 
       <div className="surface-card p-6 sm:p-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#9810e6]/30 bg-[#9810e6]/15 px-3 py-1 text-xs font-medium text-[#d8b4fe]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--brand-blue-soft)] px-3 py-1 text-xs font-medium text-[var(--brand-blue)]">
           <Sparkles className="h-3.5 w-3.5" />
           FinTech Personnelle Nouvelle Génération
         </div>
 
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-          Maîtrisez chaque franc avec <span className="text-[#9810e6]">clarté.</span>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          Maîtrisez chaque franc avec <span className="text-[var(--text-primary)]">clarté.</span>
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#a8a3a3]">
+        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
           Organisez vos revenus, contrôlez vos budgets mensuels, développez vos coffres d’épargne, suivez vos dettes et anticipez vos abonnements.
         </p>
 
@@ -59,14 +59,14 @@ export function WelcomePage() {
             return (
               <div
                 key={item.title}
-                className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-[#1a1919] p-3.5"
+                className="flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#9810e6]/15 text-[#c084fc]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-blue-soft)] text-[var(--brand-blue)]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-white">{item.title}</h2>
-                  <p className="mt-0.5 text-xs text-[#817d7d]">{item.desc}</p>
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">{item.title}</h2>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{item.desc}</p>
                 </div>
               </div>
             );

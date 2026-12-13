@@ -19,72 +19,72 @@ const TOOLS_GRID = [
     title: 'Répartir',
     subtitle: 'Planifier depuis le salaire',
     icon: Split,
-    iconColor: '#a855f7',
-    badgeBg: 'rgba(168, 85, 247, 0.14)',
+    iconColor: '#0a84ff',
+    badgeBg: 'rgba(10, 132, 255, 0.12)',
   },
   {
     to: '/analytics',
     title: 'Analytique',
     subtitle: 'Revenus, dépenses, flux',
     icon: PieChart,
-    iconColor: '#3b82f6',
-    badgeBg: 'rgba(59, 130, 246, 0.14)',
+    iconColor: '#2563eb',
+    badgeBg: 'rgba(37, 99, 235, 0.12)',
   },
   {
     to: '/budgets',
     title: 'Budgets',
     subtitle: 'Plafonds et alertes',
     icon: Target,
-    iconColor: '#f59e0b',
-    badgeBg: 'rgba(245, 158, 11, 0.14)',
+    iconColor: '#d97706',
+    badgeBg: 'rgba(217, 119, 6, 0.12)',
   },
   {
     to: '/accounts',
     title: 'Comptes',
     subtitle: 'Espèces, Mobile Money...',
     icon: Wallet,
-    iconColor: '#06b6d4',
-    badgeBg: 'rgba(6, 182, 212, 0.14)',
+    iconColor: '#0891b2',
+    badgeBg: 'rgba(8, 145, 178, 0.12)',
   },
   {
     to: '/savings',
     title: 'Épargne',
     subtitle: 'Mettre de côté, retirer',
     icon: PiggyBank,
-    iconColor: '#22c55e',
-    badgeBg: 'rgba(34, 197, 94, 0.14)',
+    iconColor: '#16a34a',
+    badgeBg: 'rgba(22, 163, 74, 0.12)',
   },
   {
     to: '/subscriptions',
     title: 'Abonnements',
     subtitle: 'Paiements récurrents',
     icon: Repeat,
-    iconColor: '#c084fc',
-    badgeBg: 'rgba(152, 16, 230, 0.16)',
+    iconColor: '#4f46e5',
+    badgeBg: 'rgba(79, 70, 229, 0.12)',
   },
   {
     to: '/debts',
     title: 'Dettes',
     subtitle: 'Emprunts et échéances',
     icon: HandCoins,
-    iconColor: '#f43f5e',
-    badgeBg: 'rgba(244, 63, 94, 0.14)',
+    iconColor: '#e11d48',
+    badgeBg: 'rgba(225, 29, 72, 0.12)',
   },
   {
     to: '/notifications',
     title: 'Rappels',
     subtitle: 'Alertes et notifications',
     icon: Bell,
-    iconColor: '#eab308',
-    badgeBg: 'rgba(234, 179, 8, 0.14)',
+    iconColor: '#ca8a04',
+    badgeBg: 'rgba(202, 138, 4, 0.12)',
   },
   {
     to: '/profile',
     title: 'Profil',
-    subtitle: 'Devise, export, sécurité',
+    subtitle: 'Thème, devise, sécurité',
     icon: User,
-    iconColor: '#10b981',
-    badgeBg: 'rgba(16, 185, 129, 0.14)',
+    iconColor: '#059669',
+    badgeBg: 'rgba(5, 150, 105, 0.12)',
   },
 ];
 
@@ -97,7 +97,9 @@ export function ToolsPage() {
       className="space-y-4"
     >
       <div className="px-0.5 lg:hidden">
-        <h2 className="text-2xl font-extrabold tracking-[-0.025em] text-white">Outils</h2>
+        <h2 className="text-2xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)]">
+          Outils
+        </h2>
       </div>
 
       <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
@@ -107,7 +109,7 @@ export function ToolsPage() {
             <Link
               key={item.to}
               to={item.to}
-              className="pressable group flex min-h-[138px] flex-col justify-between rounded-[22px] border border-white/[0.06] bg-[#222020] p-4 transition-colors hover:border-[#9810e6]/40 hover:bg-[#262424]"
+              className="surface-card pressable flex min-h-[138px] flex-col justify-between rounded-[22px] p-4 hover:border-[var(--border-strong)]"
             >
               <div
                 className="flex h-11 w-11 items-center justify-center rounded-full"
@@ -117,10 +119,10 @@ export function ToolsPage() {
               </div>
 
               <div className="mt-5">
-                <h3 className="text-[15px] font-bold tracking-[-0.015em] text-white">
+                <h3 className="text-[15px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
                   {item.title}
                 </h3>
-                <p className="mt-0.5 truncate text-xs text-[#817d7d]">{item.subtitle}</p>
+                <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">{item.subtitle}</p>
               </div>
             </Link>
           );

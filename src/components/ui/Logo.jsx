@@ -10,14 +10,13 @@ export function Logo({ size = 'md', showSubtitle = false }) {
   return (
     <div className="inline-flex items-center gap-3">
       <div
-        className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-white/15 bg-gradient-to-b from-[#272426] to-[#161515] shadow-accent ${sizes[size] || sizes.md}`}
+        className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-black/10 bg-gradient-to-b from-[#1c1c1e] to-[#0a0a0c] shadow-sm dark:border-white/15 ${sizes[size] || sizes.md}`}
       >
         <svg viewBox="0 0 64 64" fill="none" className="h-full w-full p-1.5" aria-hidden="true">
           <defs>
-            <linearGradient id="logoPurple" x1="32" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#c084fc" />
-              <stop offset="60%" stopColor="#9810e6" />
-              <stop offset="100%" stopColor="#7a0cb8" />
+            <linearGradient id="logoSilver" x1="32" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#e5e5ea" />
+              <stop offset="100%" stopColor="#8e8e93" />
             </linearGradient>
           </defs>
           <path
@@ -29,7 +28,7 @@ export function Logo({ size = 'md', showSubtitle = false }) {
           />
           <path
             d="M34.5 46V19.5L43.5 32.5L52.5 19.5V46"
-            stroke="url(#logoPurple)"
+            stroke="url(#logoSilver)"
             strokeWidth="5.4"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -37,11 +36,11 @@ export function Logo({ size = 'md', showSubtitle = false }) {
         </svg>
       </div>
       <div>
-        <div className="text-base font-bold tracking-[-0.02em] text-white leading-none">
-          2M <span className="font-medium text-[#817d7d]">Finance</span>
+        <div className="text-base font-bold tracking-[-0.02em] text-[var(--text-primary)] leading-none">
+          2M <span className="font-medium text-[var(--text-secondary)]">Finance</span>
         </div>
         {showSubtitle && (
-          <div className="mt-1 text-[11px] font-medium tracking-[0.01em] text-[#817d7d]">
+          <div className="mt-1 text-[11px] font-medium tracking-[0.01em] text-[var(--text-secondary)]">
             Money Management
           </div>
         )}

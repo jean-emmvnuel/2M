@@ -29,7 +29,7 @@ export function ForgotPasswordPage() {
       <div className="flex items-center justify-between">
         <Link
           to="/login"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#817d7d] hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         >
           <ArrowLeft className="h-4 w-4" />
           Retour à la connexion
@@ -43,10 +43,10 @@ export function ForgotPasswordPage() {
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400">
               <CheckCircle2 className="h-6 w-6" />
             </div>
-            <h1 className="text-xl font-bold text-white">Lien de réinitialisation simulé</h1>
-            <p className="mt-2 text-sm text-[#a8a3a3]">
+            <h1 className="text-xl font-bold text-[var(--text-primary)]">Lien de réinitialisation simulé</h1>
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
               En production, un lien de récupération serait envoyé à{' '}
-              <span className="font-medium text-white">{sentTo}</span>.
+              <span className="font-medium text-[var(--text-primary)]">{sentTo}</span>.
             </p>
             <Link to="/login" className="btn-primary mt-6 w-full">
               Retour à la connexion
@@ -54,8 +54,8 @@ export function ForgotPasswordPage() {
           </div>
         ) : (
           <>
-            <h1 className="text-2xl font-bold text-white">Mot de passe oublié</h1>
-            <p className="mt-1 text-xs text-[#817d7d]">
+            <h1 className="text-2xl font-bold text-[var(--text-primary)]">Mot de passe oublié</h1>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Entrez votre adresse e-mail pour recevoir les instructions de récupération.
             </p>
 

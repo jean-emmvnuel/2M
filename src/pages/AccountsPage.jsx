@@ -88,8 +88,8 @@ export function AccountsPage() {
     >
       <div className="surface-card flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
-          <p className="text-xs font-medium text-[#817d7d]">Total sur tous les portefeuilles</p>
-          <p className="mt-1 text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
+          <p className="text-xs font-medium text-[var(--text-secondary)]">Total sur tous les portefeuilles</p>
+          <p className="mt-1 text-2xl font-extrabold text-[var(--text-primary)] tabular-nums sm:text-3xl">
             {fmt(totalBalance)}
           </p>
         </div>
@@ -108,7 +108,7 @@ export function AccountsPage() {
             }}
             className="btn-secondary py-2.5 text-xs sm:text-sm"
           >
-            <ArrowLeftRight className="h-4 w-4 text-[#c084fc]" />
+            <ArrowLeftRight className="h-4 w-4 text-[var(--brand-blue)]" />
             Transférer
           </button>
           <button
@@ -130,7 +130,7 @@ export function AccountsPage() {
               key={acc.id}
               type="button"
               onClick={() => setSelectedAccount(acc)}
-              className="surface-card flex flex-col justify-between p-5 text-left transition-all hover:border-[#9810e6]/45 active:scale-[0.99]"
+              className="surface-card flex flex-col justify-between p-5 text-left transition-all hover:border-[var(--border-strong)] active:scale-[0.99]"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -141,7 +141,7 @@ export function AccountsPage() {
                     <DynamicIcon name={meta.icon} className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-white">{acc.name}</h3>
+                    <h3 className="text-sm font-bold text-[var(--text-primary)]">{acc.name}</h3>
                     <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${meta.badgeBg}`}>
                       {meta.label}
                     </span>
@@ -150,8 +150,8 @@ export function AccountsPage() {
               </div>
 
               <div className="mt-5">
-                <p className="text-xs text-[#817d7d]">{acc.accountNumber}</p>
-                <p className="mt-1 text-xl font-extrabold text-white tabular-nums">
+                <p className="text-xs text-[var(--text-secondary)]">{acc.accountNumber}</p>
+                <p className="mt-1 text-xl font-extrabold text-[var(--text-primary)] tabular-nums">
                   {fmt(acc.balance)}
                 </p>
               </div>
@@ -168,10 +168,10 @@ export function AccountsPage() {
       >
         {selectedAccount && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#1a1919] p-4">
+            <div className="flex items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
               <div>
-                <p className="text-xs text-[#817d7d]">Solde actuel</p>
-                <p className="mt-1 text-2xl font-extrabold text-white tabular-nums">
+                <p className="text-xs text-[var(--text-secondary)]">Solde actuel</p>
+                <p className="mt-1 text-2xl font-extrabold text-[var(--text-primary)] tabular-nums">
                   {fmt(selectedAccount.balance)}
                 </p>
               </div>
@@ -188,16 +188,16 @@ export function AccountsPage() {
             </div>
 
             <div>
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#817d7d]">
+              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                 Activité récente
               </h4>
               {accountTransactions.length === 0 ? (
-                <div className="rounded-2xl border border-white/[0.06] bg-[#1a1919] p-6 text-center text-xs text-[#817d7d]">
-                  <Wallet className="mx-auto mb-2 h-5 w-5 text-[#9810e6]" />
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 text-center text-xs text-[var(--text-secondary)]">
+                  <Wallet className="mx-auto mb-2 h-5 w-5 text-[var(--text-primary)]" />
                   Aucune transaction enregistrée sur ce compte.
                 </div>
               ) : (
-                <div className="max-h-72 divide-y divide-white/[0.04] overflow-y-auto rounded-2xl border border-white/[0.06] bg-[#1a1919] p-1">
+                <div className="max-h-72 divide-y divide-[var(--border-subtle)] overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1">
                   {accountTransactions.map((tx) => (
                     <TransactionRow
                       key={tx.id}

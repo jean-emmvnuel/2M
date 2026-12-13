@@ -7,7 +7,7 @@ export function SplashScreen() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 1350);
+    }, 1250);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -17,33 +17,22 @@ export function SplashScreen() {
         <motion.div
           key="2m-splash"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.03 }}
-          transition={{ duration: 0.32, ease: 'easeOut' }}
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#1a1919] px-6 select-none"
+          exit={{ opacity: 0, scale: 1.02 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
+          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[var(--bg-primary)] px-6 select-none"
           aria-hidden="true"
         >
-          {/* Ambient purple aura */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 0.45, scale: 1.1 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="pointer-events-none absolute h-72 w-72 rounded-full blur-3xl"
-            style={{ background: 'radial-gradient(circle, #9810e6 0%, transparent 70%)' }}
-          />
-
-          {/* Apple-style squircle emblem */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.72, y: 12 }}
+            initial={{ opacity: 0, scale: 0.76, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: 'spring', damping: 24, stiffness: 320 }}
-            className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-b from-[#272426] to-[#161515] shadow-[0_20px_50px_rgba(152,16,230,0.35)]"
+            transition={{ type: 'spring', damping: 28, stiffness: 360 }}
+            className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-[26px] border border-black/10 bg-gradient-to-b from-[#1c1c1e] to-[#0a0a0c] shadow-[0_18px_45px_rgba(0,0,0,0.22)] dark:border-white/15"
           >
             <svg viewBox="0 0 64 64" fill="none" className="h-full w-full p-2.5">
               <defs>
-                <linearGradient id="splashPurple" x1="32" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#c084fc" />
-                  <stop offset="60%" stopColor="#9810e6" />
-                  <stop offset="100%" stopColor="#7a0cb8" />
+                <linearGradient id="splashSilver" x1="32" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#e5e5ea" />
+                  <stop offset="100%" stopColor="#8e8e93" />
                 </linearGradient>
               </defs>
               <motion.path
@@ -54,32 +43,31 @@ export function SplashScreen() {
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.55, ease: 'easeOut', delay: 0.1 }}
+                transition={{ duration: 0.5, ease: 'easeOut', delay: 0.08 }}
               />
               <motion.path
                 d="M34.5 46V19.5L43.5 32.5L52.5 19.5V46"
-                stroke="url(#splashPurple)"
+                stroke="url(#splashSilver)"
                 strokeWidth="5.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.6, ease: 'easeOut', delay: 0.22 }}
+                transition={{ duration: 0.55, ease: 'easeOut', delay: 0.2 }}
               />
             </svg>
           </motion.div>
 
-          {/* Animated Brand Wordmark */}
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.35, ease: 'easeOut' }}
+            transition={{ duration: 0.35, delay: 0.32, ease: 'easeOut' }}
             className="relative mt-5 text-center"
           >
-            <div className="text-2xl font-extrabold tracking-[-0.03em] text-white">
-              2<span className="text-[#c084fc]">M</span>
+            <div className="text-2xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">
+              2M
             </div>
-            <div className="mt-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#817d7d]">
+            <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--text-secondary)]">
               Money Management
             </div>
           </motion.div>

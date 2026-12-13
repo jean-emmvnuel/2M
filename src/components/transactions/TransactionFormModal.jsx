@@ -118,14 +118,14 @@ export function TransactionFormModal({ open, onClose, defaultType = 'expense', e
       }
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#1a1919] p-1.5">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5">
           <button
             type="button"
             onClick={() => handleTypeSwitch('expense')}
             className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all ${
               currentType === 'expense'
-                ? 'bg-red-500/20 text-red-400 border border-red-500/30'
-                : 'text-[#817d7d] hover:text-white'
+                ? 'bg-red-500/15 text-red-500 border border-red-500/30'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             <ArrowUpRight className="h-4 w-4" />
@@ -136,8 +136,8 @@ export function TransactionFormModal({ open, onClose, defaultType = 'expense', e
             onClick={() => handleTypeSwitch('income')}
             className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all ${
               currentType === 'income'
-                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                : 'text-[#817d7d] hover:text-white'
+                ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             <ArrowDownLeft className="h-4 w-4" />

@@ -13,17 +13,17 @@ export function InstallPWABanner() {
 
   return (
     <>
-      <div className="surface-card mb-4 flex items-center justify-between gap-3 border-[#9810e6]/30 bg-[#9810e6]/10 px-4 py-3">
+      <div className="surface-card mb-4 flex items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#9810e6] text-white">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-fg)]">
             <Smartphone className="h-4 w-4" />
           </div>
           <div>
-            <p className="text-xs font-semibold text-white">Installer l’application 2M</p>
-            <p className="text-[11px] text-[#a8a3a3]">
+            <p className="text-xs font-semibold text-[var(--text-primary)]">Installer l’application 2M</p>
+            <p className="text-[11px] text-[var(--text-secondary)]">
               {isIOS
-                ? 'Ajoutez 2M à l’écran d’accueil de votre iPhone pour une expérience native.'
-                : 'Installez 2M pour un accès hors ligne instantané et en plein écran.'}
+                ? 'Ajoutez 2M à l’écran d’accueil de votre iPhone.'
+                : 'Accès hors ligne instantané en mode application.'}
             </p>
           </div>
         </div>
@@ -33,7 +33,7 @@ export function InstallPWABanner() {
             <button
               type="button"
               onClick={() => setIosGuideOpen(true)}
-              className="rounded-xl bg-[#9810e6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#a82df0]"
+              className="btn-primary px-3 py-1.5 text-xs"
             >
               Guide iOS
             </button>
@@ -41,7 +41,7 @@ export function InstallPWABanner() {
             <button
               type="button"
               onClick={promptInstall}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#9810e6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#a82df0]"
+              className="btn-primary px-3 py-1.5 text-xs"
             >
               <Download className="h-3.5 w-3.5" />
               Installer
@@ -50,7 +50,7 @@ export function InstallPWABanner() {
           <button
             type="button"
             onClick={() => setDismissed(true)}
-            className="rounded-lg p-1 text-[#817d7d] hover:text-white"
+            className="rounded-lg p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             aria-label="Fermer la bannière"
           >
             <X className="h-4 w-4" />
@@ -64,26 +64,26 @@ export function InstallPWABanner() {
         title="Installer 2M sur iPhone & iPad"
         subtitle="Guide d’installation manuel Safari"
       >
-        <div className="space-y-4 text-sm text-[#a8a3a3]">
-          <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-[#1a1919] p-4">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#9810e6]/20 text-[#c084fc]">
+        <div className="space-y-4 text-sm text-[var(--text-secondary)]">
+          <div className="flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-blue-soft)] text-[var(--brand-blue)]">
               <Share className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-semibold text-white">1. Touchez le bouton Partager</p>
-              <p className="mt-0.5 text-xs text-[#817d7d]">
+              <p className="font-semibold text-[var(--text-primary)]">1. Touchez le bouton Partager</p>
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                 Ouvrez 2M dans Safari, puis touchez l’icône Partager en bas de votre écran.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-[#1a1919] p-4">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#9810e6]/20 text-[#c084fc]">
+          <div className="flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-blue-soft)] text-[var(--brand-blue)]">
               <PlusSquare className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-semibold text-white">2. Sélectionnez « Sur l’écran d’accueil »</p>
-              <p className="mt-0.5 text-xs text-[#817d7d]">
+              <p className="font-semibold text-[var(--text-primary)]">2. Sélectionnez « Sur l’écran d’accueil »</p>
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                 Faites défiler le menu et touchez « Sur l’écran d’accueil », puis validez « Ajouter ».
               </p>
             </div>

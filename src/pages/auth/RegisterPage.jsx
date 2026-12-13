@@ -49,7 +49,7 @@ export function RegisterPage() {
       <div className="flex items-center justify-between">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#817d7d] hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         >
           <ArrowLeft className="h-4 w-4" />
           Retour
@@ -58,8 +58,8 @@ export function RegisterPage() {
       </div>
 
       <div className="surface-card p-6 sm:p-7">
-        <h1 className="text-2xl font-bold text-white">Créer votre compte</h1>
-        <p className="mt-1 text-xs text-[#817d7d]">
+        <h1 className="text-2xl font-bold text-[var(--text-primary)]">Créer votre compte</h1>
+        <p className="mt-1 text-xs text-[var(--text-secondary)]">
           Commencez à gérer vos finances personnelles localement avec 2M.
         </p>
 
@@ -100,7 +100,7 @@ export function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#817d7d] hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -130,9 +130,9 @@ export function RegisterPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-[#817d7d]">
+        <p className="mt-6 text-center text-xs text-[var(--text-secondary)]">
           Déjà inscrit ?{' '}
-          <Link to="/login" className="font-semibold text-[#c084fc] hover:underline">
+          <Link to="/login" className="font-semibold text-[var(--brand-blue)] hover:underline">
             Se connecter
           </Link>
         </p>

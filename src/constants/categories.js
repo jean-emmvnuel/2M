@@ -2,7 +2,7 @@ export const INCOME_CATEGORIES = [
   { id: 'salary', label: 'Salaire', icon: 'Briefcase', color: '#22c55e' },
   { id: 'freelance', label: 'Freelance', icon: 'Laptop', color: '#10b981' },
   { id: 'business', label: 'Business', icon: 'TrendingUp', color: '#34d399' },
-  { id: 'investments', label: 'Investissements', icon: 'LineChart', color: '#9810e6' },
+  { id: 'investments', label: 'Investissements', icon: 'LineChart', color: '#0a84ff' },
   { id: 'gift', label: 'Prime & Cadeau', icon: 'Gift', color: '#f59e0b' },
   { id: 'other_income', label: 'Autre revenu', icon: 'PlusCircle', color: '#60a5fa' },
 ];
@@ -16,7 +16,7 @@ export const EXPENSE_CATEGORIES = [
   { id: 'shopping', label: 'Shopping', icon: 'ShoppingBag', color: '#eab308' },
   { id: 'utilities', label: 'Factures & Énergie', icon: 'Zap', color: '#06b6d4' },
   { id: 'education', label: 'Éducation', icon: 'GraduationCap', color: '#a855f7' },
-  { id: 'subscriptions', label: 'Abonnements', icon: 'Repeat', color: '#9810e6' },
+  { id: 'subscriptions', label: 'Abonnements', icon: 'Repeat', color: '#0a84ff' },
   { id: 'debt', label: 'Remboursement dette', icon: 'ArrowDownLeft', color: '#f43f5e' },
   { id: 'other_expense', label: 'Autre dépense', icon: 'MoreHorizontal', color: '#817d7d' },
 ];
@@ -26,14 +26,14 @@ export const SUBSCRIPTION_CATEGORIES = [
   { id: 'music', label: 'Musique', icon: 'Music', color: '#22c55e' },
   { id: 'cloud', label: 'Cloud & Stockage', icon: 'Cloud', color: '#3b82f6' },
   { id: 'internet', label: 'Internet & Télécom', icon: 'Wifi', color: '#f59e0b' },
-  { id: 'hosting', label: 'Hébergement & Outils', icon: 'Server', color: '#9810e6' },
+  { id: 'hosting', label: 'Hébergement & Outils', icon: 'Server', color: '#0a84ff' },
   { id: 'fitness', label: 'Sport & Santé', icon: 'Dumbbell', color: '#10b981' },
   { id: 'other', label: 'Autre', icon: 'Layers', color: '#817d7d' },
 ];
 
 export const VAULT_ICONS = [
   { id: 'ShieldCheck', label: 'Sécurité', color: '#22c55e' },
-  { id: 'GraduationCap', label: 'Études', color: '#9810e6' },
+  { id: 'GraduationCap', label: 'Études', color: '#0a84ff' },
   { id: 'Car', label: 'Véhicule', color: '#3b82f6' },
   { id: 'Plane', label: 'Voyage', color: '#f59e0b' },
   { id: 'Laptop', label: 'Tech', color: '#a855f7' },

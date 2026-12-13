@@ -20,14 +20,20 @@ function NavItem({ item }) {
       to={item.to}
       className={({ isActive }) =>
         `pressable flex flex-col items-center justify-center gap-1 py-1.5 transition-colors ${
-          isActive ? 'text-[#c084fc]' : 'text-[#817d7d] hover:text-white/85'
+          isActive
+            ? 'text-[var(--text-primary)]'
+            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
         }`
       }
     >
       {({ isActive }) => (
         <>
-          <Icon className="h-[22px] w-[22px]" strokeWidth={isActive ? 2.3 : 1.8} />
-          <span className={`text-[10px] font-semibold tracking-[0.01em] ${isActive ? 'text-[#c084fc]' : 'text-[#817d7d]'}`}>
+          <Icon className="h-[22px] w-[22px]" strokeWidth={isActive ? 2.4 : 1.75} />
+          <span
+            className={`text-[10px] font-semibold tracking-[0.01em] ${
+              isActive ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'
+            }`}
+          >
             {item.label}
           </span>
         </>
@@ -46,18 +52,19 @@ export function BottomNav() {
     >
       <nav
         aria-label="Navigation mobile"
-        className="apple-chrome pointer-events-auto mx-auto grid max-w-md grid-cols-5 items-center rounded-[28px] border border-white/[0.11] px-2 py-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.6)]"
+        className="apple-chrome pointer-events-auto mx-auto grid max-w-md grid-cols-5 items-center rounded-[28px] border border-[var(--border-subtle)] px-2 py-1.5"
+        style={{ boxShadow: 'var(--shadow-nav)' }}
       >
         {LEFT_ITEMS.map((item) => (
           <NavItem key={item.to} item={item} />
         ))}
 
-        {/* Bouton central surélevé pour ajout rapide */}
+        {/* Bouton central surélevé sobre et pro */}
         <div className="flex items-center justify-center">
           <button
             type="button"
             onClick={() => openQuickTx({ defaultType: 'expense' })}
-            className="pressable -mt-5 flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#9810e6] text-white shadow-accent hover:bg-[#a82df0]"
+            className="pressable -mt-5 flex h-14 w-14 items-center justify-center rounded-full border border-black/10 bg-[var(--accent)] text-[var(--accent-fg)] shadow-lg dark:border-white/20"
             aria-label="Ajouter une opération"
           >
             <Plus className="h-7 w-7" strokeWidth={2.4} />

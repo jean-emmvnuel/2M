@@ -14,10 +14,10 @@ export function TransactionRow({ transaction, accountName, onClick }) {
   const isAllocation = transaction.type === 'allocation';
 
   const amountColor = isIncome
-    ? 'text-emerald-400'
+    ? 'text-emerald-600 dark:text-emerald-400'
     : isTransfer || isAllocation
-    ? 'text-[#c084fc]'
-    : 'text-white';
+    ? 'text-[var(--brand-blue)]'
+    : 'text-[var(--text-primary)]';
 
   const prefix = isIncome ? '+' : isTransfer || isAllocation ? '' : '-';
 
@@ -25,18 +25,15 @@ export function TransactionRow({ transaction, accountName, onClick }) {
     <button
       type="button"
       onClick={() => onClick?.(transaction)}
-      className="flex w-full items-center justify-between gap-3 rounded-2xl border border-transparent px-3 py-3 text-left transition-colors hover:border-white/[0.06] hover:bg-[#292727]/60 active:bg-[#292727]"
+      className="pressable flex w-full items-center justify-between gap-3 rounded-2xl border border-transparent px-3 py-3 text-left transition-colors hover:border-[var(--border-subtle)] hover:bg-[var(--bg-elevated)]"
     >
       <div className="flex min-w-0 items-center gap-3">
         <div
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/[0.06]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-subtle)]"
           style={{
-            backgroundColor: isTransfer
-              ? 'rgba(152, 16, 230, 0.14)'
-              : isAllocation
-              ? 'rgba(152, 16, 230, 0.18)'
-              : `${cat.color}1a`,
-            color: isTransfer || isAllocation ? '#c084fc' : cat.color,
+            backgroundColor:
+              isTransfer || isAllocation ? 'var(--brand-blue-soft)' : `${cat.color}18`,
+            color: isTransfer || isAllocation ? 'var(--brand-blue)' : cat.color,
           }}
         >
           {isTransfer ? (
@@ -49,8 +46,8 @@ export function TransactionRow({ transaction, accountName, onClick }) {
         </div>
 
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-white">{transaction.title}</p>
-          <p className="mt-0.5 truncate text-xs text-[#817d7d]">
+          <p className="truncate text-sm font-semibold text-[var(--text-primary)]">{transaction.title}</p>
+          <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
             {isTransfer
               ? 'Transfert interne'
               : isAllocation
@@ -66,7 +63,7 @@ export function TransactionRow({ transaction, accountName, onClick }) {
           {prefix}
           {fmt(transaction.amount)}
         </p>
-        <p className="mt-0.5 text-[10px] uppercase tracking-wider text-[#817d7d]">
+        <p className="mt-0.5 text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
           {isIncome ? 'Revenu' : isTransfer ? 'Transfert' : isAllocation ? 'Épargne' : 'Dépense'}
         </p>
       </div>

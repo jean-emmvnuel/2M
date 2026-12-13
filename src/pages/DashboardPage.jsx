@@ -117,8 +117,8 @@ export function DashboardPage() {
     >
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-[#817d7d]">{getGreeting()},</p>
-          <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+          <p className="text-xs font-medium text-[var(--text-secondary)]">{getGreeting()},</p>
+          <h2 className="text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
             {user?.firstName || 'Jean-Emmanuel'}
           </h2>
         </div>
@@ -133,66 +133,62 @@ export function DashboardPage() {
         </button>
       </div>
 
-      {/* Hero Balance + Monthly Income/Expense (FinTech Dark Bento + Apple typography) */}
+      {/* Hero Balance + Monthly Income/Expense (GAFAM Monochrome Bento) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="relative overflow-hidden rounded-[24px] border border-white/[0.12] bg-[#222020] p-5 shadow-card sm:p-6 lg:col-span-7">
-          <div
-            className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full opacity-30 blur-3xl"
-            style={{ background: 'radial-gradient(circle, #9810e6 0%, transparent 70%)' }}
-            aria-hidden="true"
-          />
-
-          <div className="relative flex items-center justify-between">
-            <span className="text-xs font-medium tracking-[0.01em] text-[#a8a3a3]">
+        <div className="surface-card relative overflow-hidden p-5 sm:p-6 lg:col-span-7">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium tracking-[0.01em] text-[var(--text-secondary)]">
               Solde total disponible
             </span>
             <button
               type="button"
               onClick={toggleHideBalance}
-              className="pressable flex items-center gap-1.5 rounded-full border border-white/10 bg-[#292727] px-3 py-1 text-[11px] font-medium text-white/90 hover:bg-[#312e2e]"
+              className="pressable flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
             >
               {hideBalance ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               {hideBalance ? 'Afficher' : 'Masquer'}
             </button>
           </div>
 
-          <div className="text-balance-hero relative mt-2.5 text-3xl font-extrabold text-white tabular-nums sm:text-4xl">
+          <div className="text-balance-hero mt-2.5 text-3xl font-extrabold text-[var(--text-primary)] tabular-nums sm:text-4xl">
             {fmt(totalBalance)}
           </div>
 
-          <p className="relative mt-1.5 text-xs text-[#817d7d]">
-            Réparti sur <span className="font-semibold text-[#c084fc]">{accounts.length} comptes</span> et portefeuilles actifs
+          <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
+            Réparti sur{' '}
+            <span className="font-semibold text-[var(--text-primary)]">{accounts.length} comptes</span>{' '}
+            et portefeuilles actifs
           </p>
 
-          <div className="relative mt-6 grid grid-cols-4 gap-2">
+          <div className="mt-6 grid grid-cols-4 gap-2">
             <button
               type="button"
               onClick={() => openQuickTx({ defaultType: 'expense' })}
-              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-[#1a1919]/90 px-2 py-2.5 text-[11px] font-medium text-white hover:border-[#9810e6]/40 hover:bg-[#292727]"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-2.5 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
             >
-              <ArrowUpRight className="h-4 w-4 text-red-400" />
+              <ArrowUpRight className="h-4 w-4 text-red-500" />
               Dépense
             </button>
             <button
               type="button"
               onClick={() => openQuickTx({ defaultType: 'income' })}
-              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-[#1a1919]/90 px-2 py-2.5 text-[11px] font-medium text-white hover:border-[#9810e6]/40 hover:bg-[#292727]"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-2.5 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
             >
-              <ArrowDownLeft className="h-4 w-4 text-emerald-400" />
+              <ArrowDownLeft className="h-4 w-4 text-emerald-500" />
               Revenu
             </button>
             <Link
               to="/accounts"
-              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-[#1a1919]/90 px-2 py-2.5 text-[11px] font-medium text-white hover:border-[#9810e6]/40 hover:bg-[#292727]"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-2.5 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
             >
-              <ArrowLeftRight className="h-4 w-4 text-[#c084fc]" />
+              <ArrowLeftRight className="h-4 w-4 text-[var(--brand-blue)]" />
               Transfert
             </Link>
             <Link
               to="/allocation"
-              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-[#1a1919]/90 px-2 py-2.5 text-[11px] font-medium text-white hover:border-[#9810e6]/40 hover:bg-[#292727]"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-2.5 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
             >
-              <Split className="h-4 w-4 text-[#c084fc]" />
+              <Split className="h-4 w-4 text-[var(--brand-blue)]" />
               Répartir
             </Link>
           </div>
@@ -201,54 +197,56 @@ export function DashboardPage() {
         <div className="grid grid-cols-2 gap-3 lg:col-span-5">
           <div className="surface-card flex flex-col justify-between p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#817d7d]">Revenus du mois</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+              <span className="text-xs font-medium text-[var(--text-secondary)]">Revenus du mois</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-500">
                 <ArrowDownLeft className="h-4 w-4" />
               </span>
             </div>
             <div className="mt-3">
-              <p className="text-lg font-bold text-white tabular-nums sm:text-xl">
+              <p className="text-lg font-bold text-[var(--text-primary)] tabular-nums sm:text-xl">
                 {fmt(monthlyIncome)}
               </p>
-              <p className="mt-0.5 text-[11px] text-emerald-400">Ce mois-ci</p>
+              <p className="mt-0.5 text-[11px] text-emerald-600 dark:text-emerald-400">Ce mois-ci</p>
             </div>
           </div>
 
           <div className="surface-card flex flex-col justify-between p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#817d7d]">Dépenses du mois</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-500/15 text-red-400">
+              <span className="text-xs font-medium text-[var(--text-secondary)]">Dépenses du mois</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-500/15 text-red-500">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </div>
             <div className="mt-3">
-              <p className="text-lg font-bold text-white tabular-nums sm:text-xl">
+              <p className="text-lg font-bold text-[var(--text-primary)] tabular-nums sm:text-xl">
                 {fmt(monthlyExpenses)}
               </p>
-              <p className="mt-0.5 text-[11px] text-[#817d7d]">Ce mois-ci</p>
+              <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">Ce mois-ci</p>
             </div>
           </div>
 
           <Link
             to="/savings"
-            className="surface-card col-span-2 flex flex-col justify-between p-4 transition-colors hover:border-[#9810e6]/40"
+            className="surface-card pressable col-span-2 flex flex-col justify-between p-4 hover:border-[var(--border-strong)]"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9810e6]/20 text-[#c084fc]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-blue-soft)] text-[var(--brand-blue)]">
                   <PiggyBank className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-xs font-medium text-[#817d7d]">Aperçu de l’épargne</p>
-                  <p className="text-base font-bold text-white tabular-nums">{fmt(totalSavings)}</p>
+                  <p className="text-xs font-medium text-[var(--text-secondary)]">Aperçu de l’épargne</p>
+                  <p className="text-base font-bold text-[var(--text-primary)] tabular-nums">
+                    {fmt(totalSavings)}
+                  </p>
                 </div>
               </div>
-              <span className="rounded-full bg-[#9810e6]/15 px-2.5 py-1 text-xs font-semibold text-[#c084fc]">
+              <span className="rounded-full bg-[var(--brand-blue-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--brand-blue)]">
                 {savingsPct} % de l’objectif
               </span>
             </div>
             <div className="mt-3">
-              <ProgressBar value={savingsPct} color="#9810e6" height="h-2" />
+              <ProgressBar value={savingsPct} color="var(--brand-blue)" height="h-2" />
             </div>
           </Link>
         </div>
@@ -261,15 +259,15 @@ export function DashboardPage() {
             <Link
               key={alert.id}
               to={alert.to}
-              className="surface-card flex items-start gap-3 p-3.5 transition-colors hover:border-white/15"
+              className="surface-card pressable flex items-start gap-3 p-3.5 hover:border-[var(--border-strong)]"
             >
               <div
                 className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                   alert.severity === 'error'
-                    ? 'bg-red-500/15 text-red-400'
+                    ? 'bg-red-500/15 text-red-500'
                     : alert.severity === 'warning'
-                    ? 'bg-amber-500/15 text-amber-400'
-                    : 'bg-[#9810e6]/15 text-[#c084fc]'
+                    ? 'bg-amber-500/15 text-amber-500'
+                    : 'bg-[var(--brand-blue-soft)] text-[var(--brand-blue)]'
                 }`}
               >
                 {alert.severity === 'info' ? (
@@ -279,8 +277,8 @@ export function DashboardPage() {
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-white">{alert.title}</p>
-                <p className="mt-0.5 truncate text-[11px] text-[#817d7d]">{alert.detail}</p>
+                <p className="truncate text-xs font-semibold text-[var(--text-primary)]">{alert.title}</p>
+                <p className="mt-0.5 truncate text-[11px] text-[var(--text-secondary)]">{alert.detail}</p>
               </div>
             </Link>
           ))}
@@ -292,12 +290,12 @@ export function DashboardPage() {
         <div className="surface-card p-5 lg:col-span-7">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-white">Revenus vs Dépenses mensuels</h3>
-              <p className="text-xs text-[#817d7d]">Trésorerie des 6 derniers mois</p>
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">Revenus vs Dépenses mensuels</h3>
+              <p className="text-xs text-[var(--text-secondary)]">Trésorerie des 6 derniers mois</p>
             </div>
             <Link
               to="/analytics"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#c084fc] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-blue)] hover:underline"
             >
               Analytique <TrendingUp className="h-3.5 w-3.5" />
             </Link>
@@ -309,12 +307,12 @@ export function DashboardPage() {
           <div>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-white">Objectifs d’épargne</h3>
-                <p className="text-xs text-[#817d7d]">Progression des coffres actifs</p>
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">Objectifs d’épargne</h3>
+                <p className="text-xs text-[var(--text-secondary)]">Progression des coffres actifs</p>
               </div>
               <Link
                 to="/savings"
-                className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#c084fc] hover:underline"
+                className="inline-flex items-center gap-0.5 text-xs font-semibold text-[var(--brand-blue)] hover:underline"
               >
                 Tout voir <ChevronRight className="h-3.5 w-3.5" />
               </Link>
@@ -327,26 +325,26 @@ export function DashboardPage() {
                   <Link
                     key={vault.id}
                     to="/savings"
-                    className="block rounded-2xl border border-white/[0.06] bg-[#1a1919] p-3.5 transition-colors hover:border-[#9810e6]/40"
+                    className="pressable block rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         <div
                           className="flex h-8 w-8 items-center justify-center rounded-xl"
-                          style={{ backgroundColor: `${vault.color}20`, color: vault.color }}
+                          style={{ backgroundColor: `${vault.color}1a`, color: vault.color }}
                         >
                           <DynamicIcon name={vault.icon} className="h-4 w-4" />
                         </div>
                         <div>
-                          <p className="text-xs font-semibold text-white">{vault.name}</p>
-                          <p className="text-[11px] text-[#817d7d] tabular-nums">
+                          <p className="text-xs font-semibold text-[var(--text-primary)]">{vault.name}</p>
+                          <p className="text-[11px] text-[var(--text-secondary)] tabular-nums">
                             {fmt(vault.currentAmount)} / {fmt(vault.targetAmount)}
                           </p>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-white tabular-nums">{pct}%</span>
+                      <span className="text-xs font-bold text-[var(--text-primary)] tabular-nums">{pct}%</span>
                     </div>
-                    <ProgressBar value={pct} color={vault.color || '#9810e6'} height="h-1.5" className="mt-2.5" />
+                    <ProgressBar value={pct} color={vault.color || 'var(--brand-blue)'} height="h-1.5" className="mt-2.5" />
                   </Link>
                 );
               })}
@@ -360,18 +358,18 @@ export function DashboardPage() {
         <div className="surface-card p-5 lg:col-span-7">
           <div className="mb-3 flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-white">Transactions récentes</h3>
-              <p className="text-xs text-[#817d7d]">Dernières opérations enregistrées</p>
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">Transactions récentes</h3>
+              <p className="text-xs text-[var(--text-secondary)]">Dernières opérations enregistrées</p>
             </div>
             <Link
               to="/transactions"
-              className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#c084fc] hover:underline"
+              className="inline-flex items-center gap-0.5 text-xs font-semibold text-[var(--brand-blue)] hover:underline"
             >
               Tout voir <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="divide-y divide-white/[0.04]">
+          <div className="divide-y divide-[var(--border-subtle)]">
             {recentTransactions.map((tx) => (
               <TransactionRow
                 key={tx.id}
@@ -390,12 +388,12 @@ export function DashboardPage() {
         <div className="surface-card p-5 lg:col-span-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-white">Prochains abonnements</h3>
-              <p className="text-xs text-[#817d7d]">Échéances récurrentes à venir</p>
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">Prochains abonnements</h3>
+              <p className="text-xs text-[var(--text-secondary)]">Échéances récurrentes à venir</p>
             </div>
             <Link
               to="/subscriptions"
-              className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#c084fc] hover:underline"
+              className="inline-flex items-center gap-0.5 text-xs font-semibold text-[var(--brand-blue)] hover:underline"
             >
               Gérer <ChevronRight className="h-3.5 w-3.5" />
             </Link>
@@ -415,15 +413,15 @@ export function DashboardPage() {
               return (
                 <div
                   key={sub.id}
-                  className="flex items-center justify-between rounded-2xl border border-white/[0.06] bg-[#1a1919] px-3.5 py-3"
+                  className="flex items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-3"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9810e6]/15 text-[#c084fc]">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-blue-soft)] text-[var(--brand-blue)]">
                       <Repeat className="h-4 w-4" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-white">{sub.name}</p>
-                      <p className="text-[11px] text-[#817d7d]">
+                      <p className="text-xs font-semibold text-[var(--text-primary)]">{sub.name}</p>
+                      <p className="text-[11px] text-[var(--text-secondary)]">
                         {due !== null && due <= 3
                           ? `Dans ${Math.max(0, due)} jour(s)`
                           : formatRelativeDate(sub.nextPaymentDate)}
@@ -431,8 +429,8 @@ export function DashboardPage() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs font-bold text-white tabular-nums">{fmt(sub.amount)}</p>
-                    <p className="text-[10px] text-[#817d7d]">{freqLabel}</p>
+                    <p className="text-xs font-bold text-[var(--text-primary)] tabular-nums">{fmt(sub.amount)}</p>
+                    <p className="text-[10px] text-[var(--text-secondary)]">{freqLabel}</p>
                   </div>
                 </div>
               );

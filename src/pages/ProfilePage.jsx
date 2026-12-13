@@ -98,7 +98,7 @@ export function ProfilePage() {
       className="space-y-5"
     >
       <div className="surface-card flex items-center gap-4 p-5">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#9810e6]/20 text-xl font-extrabold text-[#c084fc]">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-blue-soft)] text-xl font-extrabold text-[var(--brand-blue)]">
           {(user?.fullName || 'JM')
             .split(' ')
             .map((n) => n[0])
@@ -107,14 +107,14 @@ export function ProfilePage() {
             .toUpperCase()}
         </div>
         <div className="min-w-0">
-          <h2 className="truncate text-lg font-bold text-white">{user?.fullName || 'Utilisateur 2M'}</h2>
-          <p className="truncate text-xs text-[#817d7d]">{user?.email}</p>
+          <h2 className="truncate text-lg font-bold text-[var(--text-primary)]">{user?.fullName || 'Utilisateur 2M'}</h2>
+          <p className="truncate text-xs text-[var(--text-secondary)]">{user?.email}</p>
         </div>
       </div>
 
       {/* Raccourcis modules sur mobile PWA */}
       <div className="surface-card p-4 lg:hidden">
-        <h3 className="mb-3 px-1 text-xs font-semibold uppercase tracking-wider text-[#817d7d]">
+        <h3 className="mb-3 px-1 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
           Tous les modules
         </h3>
         <div className="grid grid-cols-2 gap-2">
@@ -124,13 +124,13 @@ export function ProfilePage() {
               <Link
                 key={m.to}
                 to={m.to}
-                className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#1a1919] px-3 py-2.5 text-xs font-medium text-white hover:border-[#9810e6]/40"
+                className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
               >
                 <span className="flex items-center gap-2 truncate">
-                  <Icon className="h-4 w-4 shrink-0 text-[#c084fc]" />
+                  <Icon className="h-4 w-4 shrink-0 text-[var(--brand-blue)]" />
                   <span className="truncate">{m.label}</span>
                 </span>
-                <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#817d7d]" />
+                <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
               </Link>
             );
           })}
@@ -140,8 +140,8 @@ export function ProfilePage() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <form onSubmit={handleSaveProfile} className="surface-card space-y-4 p-5 lg:col-span-6">
           <div className="flex items-center gap-2">
-            <User className="h-4 w-4 text-[#c084fc]" />
-            <h3 className="text-sm font-bold text-white">Informations personnelles</h3>
+            <User className="h-4 w-4 text-[var(--brand-blue)]" />
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">Informations personnelles</h3>
           </div>
 
           <div>
@@ -193,8 +193,36 @@ export function ProfilePage() {
         <div className="space-y-5 lg:col-span-6">
           <div className="surface-card space-y-4 p-5">
             <div className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-[#c084fc]" />
-              <h3 className="text-sm font-bold text-white">Devise &amp; Sécurité</h3>
+              <Shield className="h-4 w-4 text-[var(--brand-blue)]" />
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">Devise &amp; Sécurité</h3>
+            </div>
+
+            <div>
+              <label className="label-text">Apparence de l’application</label>
+              <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1">
+                <button
+                  type="button"
+                  onClick={() => updatePrefs({ theme: 'light' })}
+                  className={`rounded-xl py-2 text-xs font-semibold transition-colors ${
+                    prefs?.theme !== 'dark'
+                      ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                      : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  Clair (Blanc)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updatePrefs({ theme: 'dark' })}
+                  className={`rounded-xl py-2 text-xs font-semibold transition-colors ${
+                    prefs?.theme === 'dark'
+                      ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                      : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  Sombre (Noir)
+                </button>
+              </div>
             </div>
 
             <div>
@@ -215,17 +243,17 @@ export function ProfilePage() {
               </select>
             </div>
 
-            <div className="divide-y divide-white/[0.06] pt-1">
+            <div className="divide-y divide-[var(--border-subtle)] pt-1">
               <div className="flex items-center justify-between py-2.5">
                 <div>
-                  <p className="text-xs font-medium text-white">Mode confidentialité (Masquer les soldes)</p>
-                  <p className="text-[11px] text-[#817d7d]">Masque les montants sensibles sur tous les écrans</p>
+                  <p className="text-xs font-medium text-[var(--text-primary)]">Mode confidentialité (Masquer les soldes)</p>
+                  <p className="text-[11px] text-[var(--text-secondary)]">Masque les montants sensibles sur tous les écrans</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => updatePrefs({ hideBalance: !prefs?.hideBalance })}
                   className={`relative h-6 w-11 rounded-full transition-colors ${
-                    prefs?.hideBalance ? 'bg-[#9810e6]' : 'bg-white/15'
+                    prefs?.hideBalance ? 'bg-[var(--brand-blue)]' : 'bg-[var(--border-strong)]'
                   }`}
                 >
                   <span
@@ -238,8 +266,8 @@ export function ProfilePage() {
 
               <div className="flex items-center justify-between py-2.5">
                 <div>
-                  <p className="text-xs font-medium text-white">Simulation verrouillage PIN</p>
-                  <p className="text-[11px] text-[#817d7d]">Confirmation requise sur les actions sensibles</p>
+                  <p className="text-xs font-medium text-[var(--text-primary)]">Simulation verrouillage PIN</p>
+                  <p className="text-[11px] text-[var(--text-secondary)]">Confirmation requise sur les actions sensibles</p>
                 </div>
                 <button
                   type="button"
@@ -249,7 +277,7 @@ export function ProfilePage() {
                     })
                   }
                   className={`relative h-6 w-11 rounded-full transition-colors ${
-                    prefs?.security?.pinEnabled ? 'bg-[#9810e6]' : 'bg-white/15'
+                    prefs?.security?.pinEnabled ? 'bg-[var(--brand-blue)]' : 'bg-[var(--border-strong)]'
                   }`}
                 >
                   <span
@@ -263,10 +291,10 @@ export function ProfilePage() {
           </div>
 
           <div className="surface-card space-y-3 p-5">
-            <h3 className="text-sm font-bold text-white">Données &amp; Session</h3>
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">Données &amp; Session</h3>
 
             <button type="button" onClick={handleExport} className="btn-secondary w-full justify-start">
-              <Download className="h-4 w-4 text-[#c084fc]" />
+              <Download className="h-4 w-4 text-[var(--brand-blue)]" />
               Exporter mes données financières (JSON)
             </button>
 

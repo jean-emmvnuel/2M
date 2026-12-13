@@ -17,7 +17,7 @@ import { formatRelativeDate } from '../utils/formatters';
 import { EmptyState } from '../components/ui/EmptyState';
 
 const TYPE_META = {
-  subscription: { icon: Repeat, color: 'text-[#c084fc] bg-[#9810e6]/15' },
+  subscription: { icon: Repeat, color: 'text-[var(--brand-blue)] bg-[var(--brand-blue-soft)]' },
   budget: { icon: AlertTriangle, color: 'text-amber-400 bg-amber-500/15' },
   debt: { icon: HandCoins, color: 'text-red-400 bg-red-500/15' },
   milestone: { icon: Sparkles, color: 'text-emerald-400 bg-emerald-500/15' },
@@ -54,8 +54,8 @@ export function NotificationsPage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-white">Rappels &amp; Alertes</h2>
-          <p className="text-xs text-[#817d7d]">
+          <h2 className="text-xl font-bold text-[var(--text-primary)]">Rappels &amp; Alertes</h2>
+          <p className="text-xs text-[var(--text-secondary)]">
             Anticipez vos renouvellements, échéances de dettes et seuils budgétaires
           </p>
         </div>
@@ -69,7 +69,7 @@ export function NotificationsPage() {
             }}
             className="btn-secondary py-2 text-xs"
           >
-            <CheckCheck className="h-4 w-4 text-[#c084fc]" />
+            <CheckCheck className="h-4 w-4 text-[var(--brand-blue)]" />
             Tout marquer lu
           </button>
         )}
@@ -90,7 +90,7 @@ export function NotificationsPage() {
               <div
                 key={n.id}
                 className={`surface-card flex items-start justify-between gap-3 p-4 transition-colors ${
-                  !n.read ? 'border-[#9810e6]/40 bg-[#252128]' : ''
+                  !n.read ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)]' : ''
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -101,11 +101,11 @@ export function NotificationsPage() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-semibold text-white">{n.title}</h3>
-                      {!n.read && <span className="h-2 w-2 rounded-full bg-[#9810e6]" />}
+                      <h3 className="text-sm font-semibold text-[var(--text-primary)]">{n.title}</h3>
+                      {!n.read && <span className="h-2 w-2 rounded-full bg-[var(--brand-blue)]" />}
                     </div>
-                    <p className="mt-0.5 text-xs text-[#a8a3a3]">{n.message}</p>
-                    <p className="mt-1 text-[11px] text-[#817d7d]">{formatRelativeDate(n.date)}</p>
+                    <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{n.message}</p>
+                    <p className="mt-1 text-[11px] text-[var(--text-secondary)]">{formatRelativeDate(n.date)}</p>
                   </div>
                 </div>
 
@@ -114,7 +114,7 @@ export function NotificationsPage() {
                     <button
                       type="button"
                       onClick={() => markNotificationRead(n.id)}
-                      className="rounded-lg p-2 text-[#817d7d] hover:bg-white/5 hover:text-emerald-400"
+                      className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-white/5 hover:text-emerald-400"
                       aria-label="Marquer comme lu"
                     >
                       <Check className="h-4 w-4" />
@@ -123,7 +123,7 @@ export function NotificationsPage() {
                   <button
                     type="button"
                     onClick={() => deleteNotification(n.id)}
-                    className="rounded-lg p-2 text-[#817d7d] hover:bg-white/5 hover:text-red-400"
+                    className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-white/5 hover:text-red-400"
                     aria-label="Supprimer la notification"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -136,12 +136,12 @@ export function NotificationsPage() {
       )}
 
       <div className="surface-card p-5">
-        <h3 className="text-sm font-bold text-white">Préférences de rappels</h3>
-        <p className="mt-0.5 text-xs text-[#817d7d]">
+        <h3 className="text-sm font-bold text-[var(--text-primary)]">Préférences de rappels</h3>
+        <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
           Choisissez les alertes financières locales à activer
         </p>
 
-        <div className="mt-4 divide-y divide-white/[0.06]">
+        <div className="mt-4 divide-y divide-[var(--border-subtle)]">
           {[
             { key: 'subscriptions', label: 'Rappels de renouvellement d’abonnements' },
             { key: 'debts', label: 'Rappels d’échéances de dettes' },
@@ -152,14 +152,14 @@ export function NotificationsPage() {
             const enabled = Boolean(prefs?.notifications?.[item.key]);
             return (
               <div key={item.key} className="flex items-center justify-between py-3">
-                <span className="text-xs font-medium text-white sm:text-sm">{item.label}</span>
+                <span className="text-xs font-medium text-[var(--text-primary)] sm:text-sm">{item.label}</span>
                 <button
                   type="button"
                   role="switch"
                   aria-checked={enabled}
                   onClick={() => togglePref(item.key)}
                   className={`relative h-6 w-11 rounded-full transition-colors ${
-                    enabled ? 'bg-[#9810e6]' : 'bg-white/15'
+                    enabled ? 'bg-[var(--brand-blue)]' : 'bg-[var(--border-strong)]'
                   }`}
                 >
                   <span
