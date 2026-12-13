@@ -133,58 +133,66 @@ export function DashboardPage() {
         </button>
       </div>
 
-      {/* Hero Balance + Monthly Income/Expense */}
+      {/* Hero Balance + Monthly Income/Expense (FinTech Dark Bento + Apple typography) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="relative overflow-hidden rounded-[24px] border border-[#9810e6]/40 bg-gradient-to-br from-[#9810e6] via-[#6e0aa8] to-[#2c153a] p-5 shadow-accent sm:p-6 lg:col-span-7">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-white/80">Solde total disponible</span>
+        <div className="relative overflow-hidden rounded-[24px] border border-white/[0.12] bg-[#222020] p-5 shadow-card sm:p-6 lg:col-span-7">
+          <div
+            className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full opacity-30 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #9810e6 0%, transparent 70%)' }}
+            aria-hidden="true"
+          />
+
+          <div className="relative flex items-center justify-between">
+            <span className="text-xs font-medium tracking-[0.01em] text-[#a8a3a3]">
+              Solde total disponible
+            </span>
             <button
               type="button"
               onClick={toggleHideBalance}
-              className="flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/40"
+              className="pressable flex items-center gap-1.5 rounded-full border border-white/10 bg-[#292727] px-3 py-1 text-[11px] font-medium text-white/90 hover:bg-[#312e2e]"
             >
               {hideBalance ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               {hideBalance ? 'Afficher' : 'Masquer'}
             </button>
           </div>
 
-          <div className="mt-2 text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
+          <div className="text-balance-hero relative mt-2.5 text-3xl font-extrabold text-white tabular-nums sm:text-4xl">
             {fmt(totalBalance)}
           </div>
 
-          <p className="mt-1 text-xs text-white/75">
-            Réparti sur {accounts.length} comptes et portefeuilles actifs
+          <p className="relative mt-1.5 text-xs text-[#817d7d]">
+            Réparti sur <span className="font-semibold text-[#c084fc]">{accounts.length} comptes</span> et portefeuilles actifs
           </p>
 
-          <div className="mt-6 grid grid-cols-4 gap-2">
+          <div className="relative mt-6 grid grid-cols-4 gap-2">
             <button
               type="button"
               onClick={() => openQuickTx({ defaultType: 'expense' })}
-              className="flex flex-col items-center gap-1.5 rounded-2xl bg-black/25 px-2 py-2.5 text-[11px] font-medium text-white transition-colors hover:bg-black/40"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-[#1a1919]/90 px-2 py-2.5 text-[11px] font-medium text-white hover:border-[#9810e6]/40 hover:bg-[#292727]"
             >
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-4 w-4 text-red-400" />
               Dépense
             </button>
             <button
               type="button"
               onClick={() => openQuickTx({ defaultType: 'income' })}
-              className="flex flex-col items-center gap-1.5 rounded-2xl bg-black/25 px-2 py-2.5 text-[11px] font-medium text-white transition-colors hover:bg-black/40"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-[#1a1919]/90 px-2 py-2.5 text-[11px] font-medium text-white hover:border-[#9810e6]/40 hover:bg-[#292727]"
             >
-              <ArrowDownLeft className="h-4 w-4" />
+              <ArrowDownLeft className="h-4 w-4 text-emerald-400" />
               Revenu
             </button>
             <Link
               to="/accounts"
-              className="flex flex-col items-center gap-1.5 rounded-2xl bg-black/25 px-2 py-2.5 text-[11px] font-medium text-white transition-colors hover:bg-black/40"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-[#1a1919]/90 px-2 py-2.5 text-[11px] font-medium text-white hover:border-[#9810e6]/40 hover:bg-[#292727]"
             >
-              <ArrowLeftRight className="h-4 w-4" />
+              <ArrowLeftRight className="h-4 w-4 text-[#c084fc]" />
               Transfert
             </Link>
             <Link
               to="/allocation"
-              className="flex flex-col items-center gap-1.5 rounded-2xl bg-black/25 px-2 py-2.5 text-[11px] font-medium text-white transition-colors hover:bg-black/40"
+              className="pressable flex flex-col items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-[#1a1919]/90 px-2 py-2.5 text-[11px] font-medium text-white hover:border-[#9810e6]/40 hover:bg-[#292727]"
             >
-              <Split className="h-4 w-4" />
+              <Split className="h-4 w-4 text-[#c084fc]" />
               Répartir
             </Link>
           </div>

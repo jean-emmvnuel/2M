@@ -16,6 +16,13 @@ export function Modal({ open, onClose, title, subtitle, children, maxWidth = 'ma
     };
   }, [open, onClose]);
 
+  const handleDragEnd = (_event, info) => {
+    // Velocity handoff + position threshold for natural sheet dismissal
+    if (info.velocity.y > 450 || info.offset.y > 120) {
+      onClose?.();
+    }
+  };
+
   return (
     <AnimatePresence>
       {open && (
@@ -24,31 +31,36 @@ export function Modal({ open, onClose, title, subtitle, children, maxWidth = 'ma
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/70 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-[4px]"
           />
           <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.98 }}
+            initial={{ opacity: 0, y: 48, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.98 }}
-            transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-            className={`relative z-10 w-full ${maxWidth} max-h-[90dvh] overflow-y-auto rounded-t-[26px] border border-white/10 bg-[#222020] p-5 pb-safe shadow-2xl sm:rounded-[24px] sm:p-6`}
+            exit={{ opacity: 0, y: 48, scale: 0.98 }}
+            transition={{ type: 'spring', damping: 32, stiffness: 380, mass: 0.85 }}
+            drag="y"
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0.05, bottom: 0.45 }}
+            onDragEnd={handleDragEnd}
+            className={`relative z-10 w-full ${maxWidth} max-h-[90dvh] overflow-y-auto rounded-t-[28px] border border-white/[0.12] bg-[#222020] p-5 pb-safe shadow-2xl sm:rounded-[24px] sm:p-6`}
             role="dialog"
             aria-modal="true"
           >
-            {/* Mobile drag indicator */}
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/15 sm:hidden" />
+            {/* Mobile sheet grabber */}
+            <div className="mx-auto mb-4 h-1.5 w-10 cursor-grab rounded-full bg-white/20 active:cursor-grabbing sm:hidden" />
 
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                {title && <h2 className="text-lg font-bold text-white">{title}</h2>}
+                {title && <h2 className="text-lg font-bold tracking-[-0.02em] text-white">{title}</h2>}
                 {subtitle && <p className="mt-0.5 text-xs text-[#817d7d]">{subtitle}</p>}
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-white/10 bg-[#292727] p-2 text-[#817d7d] transition-colors hover:text-white"
-                aria-label="Close modal"
+                className="pressable rounded-xl border border-white/10 bg-[#292727] p-2 text-[#817d7d] hover:text-white"
+                aria-label="Fermer"
               >
                 <X className="h-4 w-4" />
               </button>
