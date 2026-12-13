@@ -4,6 +4,7 @@ import { Sidebar } from '../components/layout/Sidebar';
 import { MobileHeader } from '../components/layout/MobileHeader';
 import { BottomNav } from '../components/layout/BottomNav';
 import { InstallPWABanner } from '../components/ui/InstallPWABanner';
+import { OfflineBanner } from '../components/ui/OfflineBanner';
 import { TransactionFormModal } from '../components/transactions/TransactionFormModal';
 import { useFinance } from '../context/FinanceContext';
 
@@ -18,6 +19,7 @@ export function AppLayout() {
         <MobileHeader />
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-safe-nav sm:px-6 lg:pb-10">
+          <OfflineBanner />
           <InstallPWABanner />
           <Outlet />
         </main>

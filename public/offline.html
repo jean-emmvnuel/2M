@@ -3,65 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1a1919" />
+    <meta name="theme-color" content="#F6F7F9" />
     <title>Hors ligne — 2M Money Management</title>
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
-        font-family: Inter, system-ui, -apple-system, sans-serif;
-        background: #1a1919;
-        color: #fff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', system-ui, sans-serif;
+        background: #F6F7F9;
+        color: #0F172A;
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 24px;
       }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0B0D12; color: #F8FAFC; }
+        .card { background: #13161D !important; border-color: rgba(255,255,255,0.08) !important; }
+        p { color: #94A3B8 !important; }
+      }
       .card {
         width: 100%;
         max-width: 400px;
-        background: #222020;
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.08);
         border-radius: 24px;
         padding: 32px 24px;
         text-align: center;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
       }
-      .logo {
-        width: 64px;
-        height: 64px;
-        border-radius: 18px;
-        background: rgba(152, 16, 230, 0.16);
-        border: 1px solid rgba(152, 16, 230, 0.4);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        font-size: 24px;
-        letter-spacing: -1px;
-        margin-bottom: 20px;
-      }
-      .logo span { color: #9810e6; }
-      h1 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
-      p { color: #817d7d; font-size: 14px; line-height: 1.5; margin-bottom: 24px; }
+      svg { width: 88px; height: 88px; margin-bottom: 16px; }
+      h1 { font-size: 20px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }
+      p { color: #64748B; font-size: 14px; line-height: 1.5; margin-bottom: 24px; }
       button {
-        background: #9810e6;
+        background: #0D9488;
         color: #fff;
         border: none;
         border-radius: 14px;
         padding: 12px 24px;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 600;
         cursor: pointer;
         width: 100%;
       }
-      button:active { opacity: 0.9; }
     </style>
   </head>
   <body>
     <div class="card">
-      <div class="logo">2<span>M</span></div>
-      <h1>Vous êtes hors ligne</h1>
-      <p>Votre connexion Internet semble interrompue. Vos données enregistrées localement dans 2M restent en sécurité. Reconnectez-vous et réessayez.</p>
+      <svg viewBox="0 0 120 120" fill="none">
+        <rect x="20" y="22" width="80" height="78" rx="26" fill="#334155"/>
+        <circle cx="60" cy="14" r="6" fill="#14B8A6"/>
+        <path d="M60 20V24" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="32" y="38" width="56" height="38" rx="14" fill="#1E293B"/>
+        <path d="M42 56H50" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M70 56H78" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M53 66H67" stroke="#94A3B8" stroke-width="2.8" stroke-linecap="round"/>
+        <text x="60" y="91" text-anchor="middle" font-weight="800" font-size="11" fill="#94A3B8">2M</text>
+      </svg>
+      <h1>Connexion interrompue</h1>
+      <p>Vos données locales dans 2M restent intactes et protégées. Vérifiez votre réseau puis réessayez.</p>
       <button onclick="window.location.reload()">Réessayer</button>
     </div>
   </body>

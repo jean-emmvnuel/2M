@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext';
 import { FinanceProvider, useFinance } from './context/FinanceContext';
 import { AppRoutes } from './routes/AppRoutes';
 import { SplashScreen } from './components/ui/SplashScreen';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 
 function ThemeSync() {
   const { prefs } = useFinance();
@@ -29,18 +30,20 @@ function ThemeSync() {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <ToastProvider>
-          <AuthProvider>
-            <FinanceProvider>
-              <ThemeSync />
-              <SplashScreen />
-              <AppRoutes />
-            </FinanceProvider>
-          </AuthProvider>
-        </ToastProvider>
-      </BrowserRouter>
-    </MotionConfig>
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <ToastProvider>
+            <AuthProvider>
+              <FinanceProvider>
+                <ThemeSync />
+                <SplashScreen />
+                <AppRoutes />
+              </FinanceProvider>
+            </AuthProvider>
+          </ToastProvider>
+        </BrowserRouter>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }

@@ -52,7 +52,7 @@ export function MonthlyCashflowChart({ data = [] }) {
               name === 'income' ? 'Revenus' : 'Dépenses',
             ]}
           />
-          <Bar dataKey="income" fill={isDark ? '#3B82F6' : '#2563EB'} radius={[6, 6, 0, 0]} maxBarSize={22} />
+          <Bar dataKey="income" fill={isDark ? '#14B8A6' : '#0D9488'} radius={[6, 6, 0, 0]} maxBarSize={22} />
           <Bar dataKey="expenses" fill={isDark ? '#334155' : '#CBD5E1'} radius={[6, 6, 0, 0]} maxBarSize={22} />
         </BarChart>
       </ResponsiveContainer>

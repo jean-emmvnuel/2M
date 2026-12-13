@@ -14,11 +14,11 @@
   --text-tertiary: #94A3B8;
   --border-subtle: rgba(15, 23, 42, 0.08);
   --border-strong: rgba(15, 23, 42, 0.15);
-  --accent: #2563EB;
-  --accent-hover: #1D4ED8;
+  --accent: #0D9488;
+  --accent-hover: #0F766E;
   --accent-fg: #FFFFFF;
-  --brand-blue: #2563EB;
-  --brand-blue-soft: rgba(37, 99, 235, 0.10);
+  --brand-blue: #0D9488;
+  --brand-blue-soft: rgba(13, 148, 136, 0.11);
   --chrome-bg: rgba(246, 247, 249, 0.84);
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
   --shadow-nav: 0 12px 36px rgba(15, 23, 42, 0.12);
@@ -39,11 +39,11 @@
   --text-tertiary: #64748B;
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.15);
-  --accent: #3B82F6;
-  --accent-hover: #2563EB;
-  --accent-fg: #FFFFFF;
-  --brand-blue: #3B82F6;
-  --brand-blue-soft: rgba(59, 130, 246, 0.16);
+  --accent: #14B8A6;
+  --accent-hover: #0D9488;
+  --accent-fg: #042F2E;
+  --brand-blue: #14B8A6;
+  --brand-blue-soft: rgba(20, 184, 166, 0.16);
   --chrome-bg: rgba(11, 13, 18, 0.84);
   --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.42);
   --shadow-nav: 0 16px 42px rgba(0, 0, 0, 0.65);
@@ -166,7 +166,7 @@
     background-color: var(--accent);
     color: var(--accent-fg);
     transition: transform 100ms ease-out, background-color 150ms ease, opacity 150ms ease;
-    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.2) inset, 0 6px 18px rgba(37, 99, 235, 0.24);
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.2) inset, 0 6px 18px rgba(13, 148, 136, 0.22);
   }
   .btn-primary:hover:not(:disabled) {
     background-color: var(--accent-hover);

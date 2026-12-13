@@ -25,6 +25,7 @@ import { MonthlyCashflowChart } from '../components/dashboard/MonthlyCashflowCha
 import { TransactionRow } from '../components/transactions/TransactionRow';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { DynamicIcon } from '../components/ui/DynamicIcon';
+import { Mascot2M } from '../components/ui/Mascot2M';
 import { getCategoryById } from '../constants/categories';
 
 function getGreeting() {
@@ -138,7 +139,7 @@ export function DashboardPage() {
         <div className="relative overflow-hidden rounded-[24px] border border-slate-800/80 bg-gradient-to-br from-[#0F172A] via-[#162033] to-[#0B1120] p-5 text-white shadow-[0_14px_38px_rgba(15,23,42,0.22)] sm:p-6 lg:col-span-7">
           <div
             className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 rounded-full opacity-35 blur-3xl"
-            style={{ background: 'radial-gradient(circle, #2563EB 0%, transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, #0D9488 0%, transparent 70%)' }}
             aria-hidden="true"
           />
 
@@ -257,6 +258,25 @@ export function DashboardPage() {
           </Link>
         </div>
       </div>
+
+      {/* Compagnon d'accueil chaleureux quand l'espace est encore vierge */}
+      {accounts.length === 0 && transactions.length === 0 && (
+        <div className="surface-card flex flex-col items-center gap-4 p-5 text-center sm:flex-row sm:text-left">
+          <Mascot2M mood="happy" className="h-20 w-20 shrink-0" />
+          <div className="flex-1">
+            <h3 className="text-base font-bold text-[var(--text-primary)]">
+              Prêt à prendre le contrôle de vos finances ?
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+              Ajoutez votre premier portefeuille (Espèces, Wave, Orange Money ou Banque) en 10 secondes pour commencer à suivre vos revenus et dépenses.
+            </p>
+          </div>
+          <Link to="/accounts" className="btn-primary shrink-0 px-4 py-2.5 text-xs">
+            <Plus className="h-4 w-4" />
+            Créer mon premier compte
+          </Link>
+        </div>
+      )}
 
       {/* Alertes financières */}
       {alerts.length > 0 && (
