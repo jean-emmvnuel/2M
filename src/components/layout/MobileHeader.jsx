@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bell, Eye, EyeOff, Plus } from 'lucide-react';
+import { Bell, Eye, EyeOff, Plus, User } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
 import { Logo } from '../ui/Logo';
 
 const PAGE_TITLES = {
   '/dashboard': null,
-  '/transactions': 'Transactions',
+  '/transactions': 'Opérations',
   '/accounts': 'Comptes & Wallets',
   '/savings': 'Coffres d’épargne',
   '/allocation': 'Répartition revenus',
@@ -15,6 +15,7 @@ const PAGE_TITLES = {
   '/budgets': 'Budgets mensuels',
   '/notifications': 'Rappels',
   '/analytics': 'Analytique',
+  '/tools': 'Outils',
   '/profile': 'Profil & Paramètres',
 };
 
@@ -63,6 +64,14 @@ export function MobileHeader() {
                 {unreadNotifications}
               </span>
             )}
+          </Link>
+
+          <Link
+            to="/profile"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#222020] text-[#a8a3a3] transition-colors hover:text-white lg:hidden"
+            aria-label="Profil"
+          >
+            <User className="h-4 w-4" />
           </Link>
 
           <button

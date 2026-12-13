@@ -18,6 +18,7 @@ import { BudgetsPage } from '../pages/BudgetsPage';
 import { NotificationsPage } from '../pages/NotificationsPage';
 import { AnalyticsPage } from '../pages/AnalyticsPage';
 import { ProfilePage } from '../pages/ProfilePage';
+import { ToolsPage } from '../pages/ToolsPage';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -70,6 +71,7 @@ export function AppRoutes() {
         <Route path="/budgets" element={<BudgetsPage />} />
         <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
+        <Route path="/tools" element={<ToolsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Route>
 
