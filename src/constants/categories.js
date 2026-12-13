@@ -2,23 +2,39 @@ export const INCOME_CATEGORIES = [
   { id: 'salary', label: 'Salaire', icon: 'Briefcase', color: '#22c55e' },
   { id: 'freelance', label: 'Freelance', icon: 'Laptop', color: '#10b981' },
   { id: 'business', label: 'Business', icon: 'TrendingUp', color: '#34d399' },
-  { id: 'investments', label: 'Investissements', icon: 'LineChart', color: '#0a84ff' },
-  { id: 'gift', label: 'Prime & Cadeau', icon: 'Gift', color: '#f59e0b' },
-  { id: 'other_income', label: 'Autre revenu', icon: 'PlusCircle', color: '#60a5fa' },
+  { id: 'investments', label: 'Investir', icon: 'LineChart', color: '#0a84ff' },
+  { id: 'gift', label: 'Prime', icon: 'Gift', color: '#f59e0b' },
+  { id: 'refund', label: 'Rembours.', icon: 'RotateCcw', color: '#06b6d4' },
+  { id: 'rental', label: 'Loyer perçu', icon: 'Building2', color: '#6366f1' },
+  { id: 'other_income', label: 'Autre', icon: 'PlusCircle', color: '#60a5fa' },
+];
+
+export const EXPENSE_ESSENTIAL_CATEGORIES = [
+  { id: 'housing', label: 'Logement', icon: 'Home', color: '#6366f1', group: 'essential' },
+  { id: 'food', label: 'Alimentation', icon: 'Utensils', color: '#f97316', group: 'essential' },
+  { id: 'transport', label: 'Transport', icon: 'Car', color: '#3b82f6', group: 'essential' },
+  { id: 'health', label: 'Santé', icon: 'HeartPulse', color: '#ec4899', group: 'essential' },
+  { id: 'education', label: 'Éducation', icon: 'GraduationCap', color: '#14b8a6', group: 'essential' },
+  { id: 'communication', label: 'Télécom', icon: 'Wifi', color: '#6366f1', group: 'essential' },
+  { id: 'utilities', label: 'Factures', icon: 'Receipt', color: '#22c55e', group: 'essential' },
+  { id: 'family', label: 'Famille', icon: 'Users', color: '#f59e0b', group: 'essential' },
+];
+
+export const EXPENSE_DISCRETIONARY_CATEGORIES = [
+  { id: 'entertainment', label: 'Loisirs', icon: 'Gamepad2', color: '#ec4899', group: 'discretionary' },
+  { id: 'shopping', label: 'Achats', icon: 'ShoppingBag', color: '#f59e0b', group: 'discretionary' },
+  { id: 'subscriptions', label: 'Abonnements', icon: 'Repeat', color: '#6366f1', group: 'discretionary' },
+  { id: 'restaurant', label: 'Resto & Café', icon: 'Coffee', color: '#ea580c', group: 'discretionary' },
+  { id: 'travel', label: 'Voyage', icon: 'Plane', color: '#0ea5e9', group: 'discretionary' },
+  { id: 'fitness', label: 'Sport', icon: 'Dumbbell', color: '#10b981', group: 'discretionary' },
+  { id: 'gifts', label: 'Cadeaux', icon: 'Gift', color: '#eab308', group: 'discretionary' },
+  { id: 'other_expense', label: 'Autres', icon: 'MoreHorizontal', color: '#817d7d', group: 'discretionary' },
 ];
 
 export const EXPENSE_CATEGORIES = [
-  { id: 'food', label: 'Alimentation', icon: 'Utensils', color: '#f97316' },
-  { id: 'transport', label: 'Transport', icon: 'Car', color: '#3b82f6' },
-  { id: 'housing', label: 'Logement', icon: 'Home', color: '#8b5cf6' },
-  { id: 'entertainment', label: 'Loisirs', icon: 'Film', color: '#ec4899' },
-  { id: 'health', label: 'Santé', icon: 'HeartPulse', color: '#ef4444' },
-  { id: 'shopping', label: 'Shopping', icon: 'ShoppingBag', color: '#eab308' },
-  { id: 'utilities', label: 'Factures & Énergie', icon: 'Zap', color: '#06b6d4' },
-  { id: 'education', label: 'Éducation', icon: 'GraduationCap', color: '#a855f7' },
-  { id: 'subscriptions', label: 'Abonnements', icon: 'Repeat', color: '#0a84ff' },
-  { id: 'debt', label: 'Remboursement dette', icon: 'ArrowDownLeft', color: '#f43f5e' },
-  { id: 'other_expense', label: 'Autre dépense', icon: 'MoreHorizontal', color: '#817d7d' },
+  ...EXPENSE_ESSENTIAL_CATEGORIES,
+  ...EXPENSE_DISCRETIONARY_CATEGORIES,
+  { id: 'debt', label: 'Dettes', icon: 'ArrowDownLeft', color: '#f43f5e' },
 ];
 
 export const SUBSCRIPTION_CATEGORIES = [

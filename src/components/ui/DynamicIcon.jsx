@@ -35,6 +35,12 @@ import {
   Tag,
   ArrowLeftRight,
   PiggyBank,
+  Users,
+  Gamepad2,
+  Receipt,
+  Coffee,
+  RotateCcw,
+  Building2,
 } from 'lucide-react';
 
 const ICON_MAP = {
@@ -73,6 +79,12 @@ const ICON_MAP = {
   Tag,
   ArrowLeftRight,
   PiggyBank,
+  Users,
+  Gamepad2,
+  Receipt,
+  Coffee,
+  RotateCcw,
+  Building2,
 };
 
 export function DynamicIcon({ name, className = 'h-4 w-4', style }) {

@@ -286,6 +286,81 @@ export function buildCategoryBreakdown(transactions = [], type = 'expense', refD
     .sort((a, b) => b.amount - a.amount);
 }
 
+/**
+ * Builds autocomplete suggestions from previously entered descriptions/titles.
+ */
+export function buildDescriptionSuggestions(transactions = [], type = null) {
+  const map = new Map();
+  for (let i = 0; i < transactions.length; i += 1) {
+    const tx = transactions[i];
+    if (type && tx.type !== type) continue;
+    const label = (tx.description || tx.title || '').trim();
+    if (!label) continue;
+    const key = label.toLowerCase();
+    const existing = map.get(key);
+    if (existing) {
+      existing.count += 1;
+      if (new Date(tx.date) > new Date(existing.lastDate)) {
+        existing.lastDate = tx.date;
+        existing.category = tx.category;
+        existing.lastAmount = toIntegerAmount(tx.amount);
+      }
+    } else {
+      map.set(key, {
+        label,
+        count: 1,
+        lastDate: tx.date,
+        category: tx.category,
+        lastAmount: toIntegerAmount(tx.amount),
+      });
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => b.count - a.count || new Date(b.lastDate) - new Date(a.lastDate));
+}
+
+/**
+ * Aggregates financial statistics grouped by transaction description/title.
+ */
+export function buildDescriptionStats(transactions = [], type = 'expense') {
+  const map = new Map();
+  let grandTotal = 0;
+
+  for (let i = 0; i < transactions.length; i += 1) {
+    const tx = transactions[i];
+    if (type && tx.type !== type) continue;
+    const rawLabel = (tx.description || tx.title || '').trim();
+    if (!rawLabel) continue;
+    const key = rawLabel.toLowerCase();
+    const amt = toIntegerAmount(tx.amount);
+    grandTotal += amt;
+
+    const existing = map.get(key);
+    if (existing) {
+      existing.total += amt;
+      existing.count += 1;
+      if (new Date(tx.date) > new Date(existing.lastDate)) {
+        existing.lastDate = tx.date;
+      }
+    } else {
+      map.set(key, {
+        label: rawLabel,
+        total: amt,
+        count: 1,
+        lastDate: tx.date,
+        category: tx.category,
+      });
+    }
+  }
+
+  return Array.from(map.values())
+    .map((item) => ({
+      ...item,
+      average: Math.round(item.total / item.count),
+      share: calculatePercentageInt(item.total, grandTotal),
+    }))
+    .sort((a, b) => b.total - a.total);
+}
+
 export function canAffordExpense(account, amount) {
   if (!account) return false;
   const amt = toIntegerAmount(amount);

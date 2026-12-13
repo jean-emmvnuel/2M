@@ -17,7 +17,13 @@ import {
 import { useFinance } from '../context/FinanceContext';
 import { useCurrency } from '../hooks/useCurrency';
 import { getCategoryById } from '../constants/categories';
-import { buildCategoryBreakdown, buildMonthlySeries, toIntegerAmount } from '../utils/finance';
+import {
+  buildCategoryBreakdown,
+  buildDescriptionStats,
+  buildMonthlySeries,
+  toIntegerAmount,
+} from '../utils/finance';
+import { ProgressBar } from '../components/ui/ProgressBar';
 
 const PERIOD_LABELS = {
   weekly: 'Hebdo',
@@ -105,6 +111,12 @@ export function AnalyticsPage() {
           amount: toIntegerAmount(s.amount),
         })),
     [subscriptions]
+  );
+
+  const [descType, setDescType] = useState('expense');
+  const descriptionStats = useMemo(
+    () => buildDescriptionStats(transactions, descType).slice(0, 8),
+    [transactions, descType]
   );
 
   return (
@@ -336,6 +348,72 @@ export function AnalyticsPage() {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* Statistiques par description / libellé */}
+      <div className="surface-card p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">
+              Statistiques par description
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Cumul, fréquence et moyenne par libellé saisi
+            </p>
+          </div>
+          <div className="flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1">
+            {[
+              { id: 'expense', label: 'Dépenses' },
+              { id: 'income', label: 'Revenus' },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setDescType(t.id)}
+                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
+                  descType === t.id
+                    ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                    : 'text-[var(--text-secondary)]'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {descriptionStats.length === 0 ? (
+          <p className="py-6 text-center text-xs text-[var(--text-secondary)]">
+            Aucune opération avec description pour ce type.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {descriptionStats.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate text-sm font-semibold text-[var(--text-primary)]">
+                    {item.label}
+                  </span>
+                  <span className="shrink-0 text-sm font-bold text-[var(--text-primary)] tabular-nums">
+                    {fmt(item.total)}
+                  </span>
+                </div>
+                <div className="mt-2">
+                  <ProgressBar value={item.share} color="var(--brand-blue)" height="h-1.5" />
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
+                  <span>
+                    {item.count} opération(s) • Moy. {fmt(item.average)}
+                  </span>
+                  <span className="font-semibold text-[var(--brand-blue)]">{item.share} %</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </motion.div>
   );
