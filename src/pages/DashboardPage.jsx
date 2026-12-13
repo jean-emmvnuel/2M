@@ -319,7 +319,18 @@ export function DashboardPage() {
             </div>
 
             <div className="space-y-3.5">
-              {activeVaults.map((vault) => {
+              {activeVaults.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-[var(--border-strong)] p-5 text-center">
+                  <p className="text-xs text-[var(--text-secondary)]">Aucun coffre d’épargne créé.</p>
+                  <Link
+                    to="/savings"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-blue)] hover:underline"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Créer un objectif
+                  </Link>
+                </div>
+              ) : (
+                activeVaults.map((vault) => {
                 const pct = calculatePercentageInt(vault.currentAmount, vault.targetAmount);
                 return (
                   <Link
@@ -347,7 +358,8 @@ export function DashboardPage() {
                     <ProgressBar value={pct} color={vault.color || 'var(--brand-blue)'} height="h-1.5" className="mt-2.5" />
                   </Link>
                 );
-              })}
+              })
+              )}
             </div>
           </div>
         </div>
@@ -370,18 +382,31 @@ export function DashboardPage() {
           </div>
 
           <div className="divide-y divide-[var(--border-subtle)]">
-            {recentTransactions.map((tx) => (
-              <TransactionRow
-                key={tx.id}
-                transaction={tx}
-                accountName={accountMap.get(tx.accountId)}
-                onClick={(item) => {
-                  if (item.type === 'income' || item.type === 'expense') {
-                    openQuickTx({ editTx: item });
-                  }
-                }}
-              />
-            ))}
+            {recentTransactions.length === 0 ? (
+              <div className="py-8 text-center">
+                <p className="text-xs text-[var(--text-secondary)]">Aucune opération enregistrée.</p>
+                <button
+                  type="button"
+                  onClick={() => openQuickTx({ defaultType: 'expense' })}
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-blue)] hover:underline"
+                >
+                  <Plus className="h-3.5 w-3.5" /> Ajouter une opération
+                </button>
+              </div>
+            ) : (
+              recentTransactions.map((tx) => (
+                <TransactionRow
+                  key={tx.id}
+                  transaction={tx}
+                  accountName={accountMap.get(tx.accountId)}
+                  onClick={(item) => {
+                    if (item.type === 'income' || item.type === 'expense') {
+                      openQuickTx({ editTx: item });
+                    }
+                  }}
+                />
+              ))
+            )}
           </div>
         </div>
 
@@ -400,7 +425,18 @@ export function DashboardPage() {
           </div>
 
           <div className="space-y-2.5">
-            {upcomingSubs.map((sub) => {
+            {upcomingSubs.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[var(--border-strong)] p-5 text-center">
+                <p className="text-xs text-[var(--text-secondary)]">Aucun abonnement actif.</p>
+                <Link
+                  to="/subscriptions"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-blue)] hover:underline"
+                >
+                  <Plus className="h-3.5 w-3.5" /> Ajouter un abonnement
+                </Link>
+              </div>
+            ) : (
+              upcomingSubs.map((sub) => {
               const due = daysUntil(sub.nextPaymentDate);
               const freqLabel =
                 sub.frequency === 'weekly'
@@ -434,7 +470,8 @@ export function DashboardPage() {
                   </div>
                 </div>
               );
-            })}
+            })
+            )}
           </div>
         </div>
       </div>

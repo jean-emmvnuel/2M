@@ -304,7 +304,7 @@ export function ProfilePage() {
               className="btn-secondary w-full justify-start"
             >
               <RotateCcw className="h-4 w-4 text-amber-400" />
-              Réinitialiser les données de démo
+              Effacer toutes les données locales
             </button>
 
             <button type="button" onClick={handleLogout} className="btn-danger w-full justify-start">
@@ -320,11 +320,11 @@ export function ProfilePage() {
         onClose={() => setConfirmReset(false)}
         onConfirm={() => {
           resetAllData();
-          showToast('Données de démo restaurées', 'success');
+          showToast('Données locales effacées', 'success');
         }}
-        title="Réinitialiser les données"
-        message="Cette action restaurera tous les comptes, transactions, coffres, dettes et abonnements aux valeurs initiales."
-        confirmLabel="Réinitialiser"
+        title="Effacer les données locales"
+        message="Cette action supprimera tous vos comptes, transactions, coffres, dettes et abonnements enregistrés localement."
+        confirmLabel="Effacer"
         cancelLabel="Annuler"
       />
     </motion.div>

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -189,13 +190,26 @@ export function TransactionFormModal({ open, onClose, defaultType = 'expense', e
 
           <div>
             <label className="label-text">Compte</label>
-            <select className="input-field" {...register('accountId')}>
-              {accounts.map((acc) => (
-                <option key={acc.id} value={acc.id}>
-                  {acc.name} ({fmt(acc.balance, { forceVisible: true })})
-                </option>
-              ))}
-            </select>
+            {accounts.length === 0 ? (
+              <div className="flex items-center justify-between rounded-[14px] border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs">
+                <span className="text-amber-600 dark:text-amber-400">Aucun compte créé</span>
+                <Link
+                  to="/accounts"
+                  onClick={onClose}
+                  className="font-semibold text-[var(--brand-blue)] hover:underline"
+                >
+                  Créer un compte
+                </Link>
+              </div>
+            ) : (
+              <select className="input-field" {...register('accountId')}>
+                {accounts.map((acc) => (
+                  <option key={acc.id} value={acc.id}>
+                    {acc.name} ({fmt(acc.balance, { forceVisible: true })})
+                  </option>
+                ))}
+              </select>
+            )}
             {errors.accountId && (
               <p className="mt-1 text-xs text-red-400">{errors.accountId.message}</p>
             )}

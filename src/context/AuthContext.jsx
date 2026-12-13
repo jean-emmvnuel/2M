@@ -8,9 +8,9 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(() => {
     const saved = readStorage(STORAGE_KEYS.AUTH, null);
     if (saved) return saved;
-    // Default to logged-out on first visit? Let's provide seamless demo access
-    // while keeping full Welcome / Login / Register / Forgot Password flows.
-    return { isAuthenticated: false, user: null, accounts: [] };
+    const initial = { isAuthenticated: true, user: INITIAL_USER, accounts: [] };
+    writeStorage(STORAGE_KEYS.AUTH, initial);
+    return initial;
   });
 
   const login = useCallback(async ({ email, password }) => {
