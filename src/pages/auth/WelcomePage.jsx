@@ -2,9 +2,9 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Sparkles, Wallet, PieChart } from 'lucide-react';
-import { Logo } from '../components/ui/Logo';
-import { useAuth } from '../context/AuthContext';
-import { useToast } from '../context/ToastContext';
+import { Logo } from '../../components/ui/Logo';
+import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 
 const HIGHLIGHTS = [
   { icon: Wallet, title: 'Portefeuilles unifiés', desc: 'Banque, Espèces, Wave, Orange & MTN MoMo au même endroit.' },
