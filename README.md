@@ -1,41 +1,41 @@
 # 2M — Gestion Financière Personnelle (Money Management)
 
-**2M (Money Management)** est une application web progressive (PWA) moderne et mobile-first dédiée à la gestion des finances personnelles. Conçue avec React, Tailwind CSS, Recharts, Framer Motion, React Hook Form et Zod, elle offre une expérience FinTech sombre, fluide et épurée, optimisée aussi bien pour l'usage mobile en mode PWA que sur ordinateur.
+**2M (Money Management)** est une application web progressive (PWA) moderne et mobile-first dédiée à la gestion des finances personnelles. Conçue avec React, Tailwind CSS, Recharts, Framer Motion, React Hook Form et Zod, elle propose une interface sobre de niveau GAFAM avec **mode Clair (fond blanc `#ffffff`)** par défaut et **mode Sombre (fond noir `#000000`)** activable en un clic.
 
 ---
 
 ## Fonctionnalités principales
 
-### 1. Tableau de bord & Mode Confidentialité
-- Message de bienvenue personnalisé, solde total disponible sur l'ensemble des comptes, revenus et dépenses du mois, et aperçu de l'épargne.
-- **Bouton de masquage des montants** en un clic pour protéger la confidentialité des soldes sur tous les écrans.
-- Graphique interactif **Revenus vs Dépenses** sur 6 mois, transactions récentes, prochains prélèvements d'abonnements et alertes budgétaires en temps réel.
+### 1. Accès direct & Tableau de bord
+- Ouverture directe sur le tableau de bord sans page de garde ni données fictives : vous démarrez sur un espace vierge prêt pour vos propres comptes et opérations.
+- Solde total disponible, revenus et dépenses du mois, aperçu de l’épargne et **bouton de masquage des montants** pour protéger votre confidentialité.
+- Graphique **Revenus vs Dépenses** sur 6 mois, opérations récentes, prochains abonnements et alertes budgétaires en temps réel.
 
-### 2. Transactions & Comptes (Portefeuilles)
-- Gestion complète (ajout, modification, suppression avec confirmation) des **Revenus** et **Dépenses** avec validation React Hook Form + Zod.
-- Recherche instantanée et filtres par type (`revenu`, `dépense`, `transfert`, `allocation`), par catégorie et par période (`Ce mois-ci`, `7 derniers jours`, `30 derniers jours`).
-- Multi-comptes : **Espèces**, **Comptes bancaires**, **Orange Money**, **Wave**, **MTN Mobile Money** et comptes personnalisés.
-- **Transferts internes** entre portefeuilles sans impacter les totaux de revenus ou de dépenses.
+### 2. Saisie tactile optimisée, Autocomplétion & Statistiques par description
+- **Modal d’ajout tactile mobile** : grand champ montant, pilules horizontales de sélection de compte, **grille tactile à 4 colonnes** (Besoins essentiels, Envies, Sources de revenus) et sélecteur de date rapide (**Aujourd’hui**, **Hier**, ou calendrier).
+- **Autocomplétion intelligente** : les descriptions déjà saisies sont suggérées automatiquement avec leur compteur d’utilisation et leur catégorie associée.
+- **Statistiques par description** : cumul, fréquence, moyenne et part en pourcentage par libellé dans la page Analytique.
+- Recherche instantanée et filtres par type (`revenu`, `dépense`, `transfert`, `allocation`), catégorie et période.
 
-### 3. Coffres d'épargne (Vaults) & Répartition des revenus
-- Création de **coffres d'épargne** avec objectif financier, date cible, icône, barre de progression et estimation de complétion.
-- Dépôts et retraits depuis n'importe quel compte avec historique complet des contributions, modification et archivage.
-- **Répartition automatique des revenus** : définissez des règles en pourcentage (plafonné à 100 %) ou en montant fixe, visualisez la distribution, ajustez les montants avant confirmation et exécutez les virements internes vers vos coffres.
+### 3. Comptes (Wallets), Coffres d’épargne & Répartition des revenus
+- Multi-comptes : **Espèces**, **Comptes bancaires**, **Orange Money**, **Wave**, **MTN Mobile Money** et comptes personnalisés, avec transferts internes sans impact sur les totaux revenus/dépenses.
+- **Coffres d’épargne** : objectifs financiers, barre de progression, estimation de complétion, dépôts/retraits, historique et archivage.
+- **Répartition des revenus** : règles en pourcentage (plafonné à 100 %) ou en montant fixe, prévisualisation visuelle et exécution vers vos coffres.
 
-### 4. Dettes, Abonnements & Budgets mensuels
-- **Dettes & Prêts** : suivi de l'argent emprunté et prêté, taux d'intérêt, échéancier, rappels et historique des remboursements.
-- **Abonnements** : suivi des paiements récurrents (Netflix, Spotify, Canal+, Fibre Internet, Google One, Hébergement Cloud, etc.), coût mensuel et annuel estimé, mise en pause/reprise et simulation de paiement.
-- **Budgets mensuels** : plafonds de dépenses par catégorie avec états d'alerte (`>= 80 %`) et de dépassement (`>= 100 %`).
+### 4. Outils, Dettes, Abonnements & Budgets
+- **Page Outils** (grille Bento à 2 colonnes) regroupant Répartir, Analytique, Budgets, Comptes, Épargne, Abonnements, Dettes, Rappels et Profil.
+- **Dettes & Prêts** : suivi des emprunts et créances, taux d’intérêt, échéancier et historique des remboursements.
+- **Abonnements** : coût mensuel et annuel estimé, mise en pause/reprise et simulation de paiement.
+- **Budgets mensuels** : plafonds par catégorie avec alertes automatiques (`>= 80 %` et `>= 100 %`).
 
-### 5. Analytique, Rappels & Paramètres
-- **Analytique financière** avec vues Hebdomadaire / Mensuelle / Annuelle : flux de trésorerie, répartition par catégorie, évolution de l'épargne, solde net mensuel, suivi des dettes et coût des abonnements.
-- **Centre de notifications** avec gestion lu/non-lu et préférences de rappels configurables.
-- **Multi-devises** (`FCFA / XOF` par défaut, ainsi que `EUR`, `USD`, `GBP`), **export JSON des données**, réinitialisation de démo et authentification locale simulée (`Bienvenue`, `Connexion`, `Inscription`, `Mot de passe oublié`).
+### 5. PWA, Splash Screen & Ergonomie iPhone / Mobile
+- **Barre de navigation flottante** (`Accueil`, `Opérations`, bouton central `+`, `Épargne`, `Outils`) avec effet verre dépoli Apple et prise en charge des zones sûres iPhone (`env(safe-area-inset-top)` pour la barre de statut / Dynamic Island et `env(safe-area-inset-bottom)` pour la barre Home).
+- **Splash Screen animé** « 2M — Money Management » au lancement et icônes Apple squircle (`180x180`, `192x192`, `512x512`).
+- **Manifeste PWA (`public/manifest.json`)** avec capture de liens (`handle_links: "preferred"`, `launch_handler: ["focus-existing", "auto"]`), mise en cache hors ligne Workbox (`offline.html`) et guide d’installation Safari iOS.
 
-### 6. Mobile-First & Progressive Web App (PWA)
-- **Barre de navigation inférieure fixe** (`Accueil`, `Transactions`, `Épargne`, `Abonnements`, `Profil`) avec bouton d'action rapide `+` et prise en charge des zones sûres iOS (`env(safe-area-inset-top)` et `env(safe-area-inset-bottom)`) en mode PWA autonome.
-- Barre latérale épurée sur ordinateur.
-- Manifeste installable (`2M — Money Management`), mise en cache Workbox pour le mode hors ligne (`offline.html`) et guide d'installation manuel pour Safari sur iPhone/iPad.
+### 6. Multi-devises, Thème & Sauvegarde
+- Bascule **Clair (`#ffffff`) / Sombre (`#000000`)** depuis l’en-tête ou les paramètres.
+- **Multi-devises** (`FCFA / XOF` par défaut, `EUR`, `USD`, `GBP`), **export JSON** et suppression des données locales.
 
 ---
 
@@ -43,46 +43,22 @@
 
 - **Framework :** React 18 + Vite
 - **Routage :** React Router DOM v6
-- **Style :** Tailwind CSS
+- **Style :** Tailwind CSS + variables CSS Clair/Sombre
 - **Icônes :** Lucide React
 - **Graphiques :** Recharts
-- **Animations :** Framer Motion
+- **Animations :** Framer Motion (ressorts Apple & support `prefers-reduced-motion`)
 - **Formulaires & Validation :** React Hook Form + Zod
-- **PWA :** `vite-plugin-pwa` (Workbox)
-- **Persistance :** `localStorage` avec couche d'abstraction prête pour une API REST NestJS (`src/services/api.js`)
+- **PWA :** `vite-plugin-pwa` (Workbox) + `public/manifest.json`
+- **Persistance :** `localStorage` avec couche d’abstraction prête pour une API REST NestJS (`src/services/api.js`)
 
 ---
 
 ## Architecture financière
 
 Tous les calculs financiers sont centralisés dans `src/utils/finance.js` en arithmétique entière :
-- Les montants sont stockés sous forme d'entiers (en FCFA) sans calcul à virgule flottante.
+- Les montants sont stockés sous forme d’entiers (en FCFA) sans calcul à virgule flottante.
 - Les revenus augmentent le solde du compte sélectionné ; les dépenses le diminuent après vérification du solde disponible.
-- Les transferts internes et allocations d'épargne n'affectent pas les totaux mensuels de revenus/dépenses.
-- La simulation d'un prélèvement d'abonnement génère une transaction de dépense et décale automatiquement la prochaine date de facturation.
-
----
-
-## Structure du projet
-
-```text
-src/
-├── components/
-│   ├── dashboard/       # Graphiques de trésorerie
-│   ├── layout/          # BottomNav, Sidebar, MobileHeader
-│   ├── transactions/    # TransactionFormModal, TransactionRow
-│   └── ui/              # Modal, ConfirmDialog, ProgressBar, InstallPWABanner, Logo
-├── constants/           # Devises, catégories, types de comptes, navigation
-├── context/             # AuthContext, FinanceContext, ToastContext
-├── data/                # Jeu de données initial réaliste (FCFA / XOF)
-├── hooks/               # useCurrency, usePWAInstall
-├── layouts/             # AppLayout, AuthLayout
-├── pages/               # Dashboard, Transactions, Accounts, Savings, Allocation,
-│                        # Debts, Subscriptions, Budgets, Notifications, Analytics, Profile, Auth
-├── routes/              # Routes publiques et protégées
-├── services/            # Helpers localStorage et adaptateur API NestJS
-└── utils/               # Moteur de calcul financier entier et formateurs
-```
+- Les transferts internes et allocations d’épargne n’affectent pas les totaux mensuels de revenus/dépenses.
 
 ---
 
